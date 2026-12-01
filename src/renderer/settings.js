@@ -16,18 +16,25 @@
   const UNIT = {
     animationMs: 'ms', mouseLeaveDelay: 'ms', peekDelay: 'ms', showGraceMs: 'ms',
     blurDelay: 'ms', pollInterval: 'ms', mousePadding: 'px', peekWidth: 'px',
-    enterHideWidth: 'px'
+    hideTriggerWidth: 'px'
   };
 
-  // 按配置值显隐某些行（例如「移入隐藏」的触发位置只在选中该模式时出现）
-  function syncConditions() {
-    document.querySelectorAll('[data-when]').forEach((el) => {
-      const [k, v] = el.dataset.when.split('=');
-      el.hidden = String(config ? config[k] : '') !== v;
+  // 按配置值显隐某些行。data-when = 满足全部条件才显示；
+  // data-hide-when = 命中任意一条就隐藏；多条用 | 分隔。
+  // 两种写法同一次算完，避免「先显示再隐藏」在不同更新顺序下留下脏状态。
+  function parseConditions(el, attr) {
+    return (el.getAttribute(attr) || '').split('|').filter(Boolean).map((pair) => {
+      const i = pair.indexOf('=');
+      return [pair.slice(0, i), pair.slice(i + 1)];
     });
-    document.querySelectorAll('[data-hide-when]').forEach((el) => {
-      const [k, v] = el.dataset.hideWhen.split('=');
-      if (String(config ? config[k] : '') === v) el.hidden = true;
+  }
+
+  function syncConditions() {
+    const val = (key) => String(config ? config[key] : '');
+    document.querySelectorAll('[data-when],[data-hide-when]').forEach((el) => {
+      const show = parseConditions(el, 'data-when').every(([k, v]) => val(k) === v);
+      const hide = parseConditions(el, 'data-hide-when').some(([k, v]) => val(k) === v);
+      el.hidden = !show || hide;
     });
   }
 

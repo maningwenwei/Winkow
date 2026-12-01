@@ -108,7 +108,7 @@ async function cdpFloat(expr, port = 9461) {
     configVersion: 7,
     mode: 'web',
     webUrl: 'https://example.com',
-    hideOnMouseLeave: true,
+    mouseHideMode: 'leave',
     mouseLeaveDelay: 320,
     showGraceMs: 1200,
     pollInterval: 33,

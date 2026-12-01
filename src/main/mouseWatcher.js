@@ -22,7 +22,7 @@ class MouseWatcher extends EventEmitter {
     this.leaveSince = 0;
     this.peekSince = 0;
     this.peekFired = false;
-    this.enterZoneHit = false;
+    this.zoneHit = false;
   }
 
   start() {
@@ -62,22 +62,24 @@ class MouseWatcher extends EventEmitter {
   }
 
   /**
-   * 「移入隐藏」触发区：
-   *   window —— 小窗本身（用真实 bounds，不外扩，避免还没碰到就藏）
-   *   right / left / bottom —— 屏幕的右边 / 左边 / 底边的一条窄带
+   * 两种隐藏模式共用的一块触发区：leave 看「离开它」，enter 看「进入它」。
+   *   window —— 小窗本身；leave 模式按 mousePadding 外扩，enter 模式用精确矩形；
+   *   right / left / bottom —— 屏幕的右边 / 左边 / 底边的一条窄带。
+   * off 模式没有触发区（只有老板键 / 托盘能收起）。
    */
-  _inEnterZone(point) {
+  _inTriggerZone(point) {
     const cfg = this.config.get();
-    if (cfg.mouseHideMode !== 'enter') return false;
-    const edge = cfg.enterHideEdge || 'window';
+    if (cfg.mouseHideMode === 'off') return false;
+    const edge = cfg.hideTrigger || 'window';
     if (edge === 'window') {
       const b = this.windows.bounds();
       if (!b) return false;
-      return point.x >= b.x && point.x <= b.x + b.width &&
-             point.y >= b.y && point.y <= b.y + b.height;
+      const pad = cfg.mouseHideMode === 'leave' ? cfg.mousePadding : 0;
+      return point.x >= b.x - pad && point.x <= b.x + b.width + pad &&
+             point.y >= b.y - pad && point.y <= b.y + b.height + pad;
     }
     const area = this._workArea(point);
-    const w = cfg.enterHideWidth || 6;
+    const w = cfg.hideTriggerWidth || 6;
     switch (edge) {
       case 'left':   return point.x >= area.x && point.x <= area.x + w;
       case 'right':  return point.x >= area.x + area.width - w && point.x <= area.x + area.width;
@@ -95,20 +97,23 @@ class MouseWatcher extends EventEmitter {
     }
     const now = Date.now();
     const cfg = this.config.get();
-    const inside = this._inWindow(point);
+    // 同一个触发区：leave 用「离开它」，enter 用「进入它」，off 恒为 false。
+    const inside = this._inTriggerZone(point);
 
-    // 移入隐藏：只在「刚进入触发区」那一下发一次，避免每个 tick 反复触发
-    const inEnterZone = this._inEnterZone(point);
-    if (inEnterZone && !this.enterZoneHit) this.emit('enter');
-    this.enterZoneHit = inEnterZone;
+    // 移入隐藏：只在「刚进入触发区」那一下发一次，避免每个 tick 反复触发；
+    // leave / off 模式不会发这个事件，两种模式的输入互不串扰。
+    const entered = inside && cfg.mouseHideMode === 'enter' && !this.zoneHit;
+    this.zoneHit = inside;
+    if (entered) this.emit('enter');
 
     if (inside !== this.lastInside) {
       this.lastInside = inside;
       this.emit('inside', inside);
     }
 
-    // 离开判定：连续离开超过阈值才触发，避免跨过圆角 / 快速划过时误隐藏
-    if (!inside) {
+    // 离开判定：只在 leave 模式下有意义，连续离开超过阈值才触发，
+    // 避免跨过圆角 / 快速划过时误隐藏
+    if (!inside && cfg.mouseHideMode === 'leave') {
       if (!this.leaveSince) this.leaveSince = now;
       // 电平触发：宽限期结束后也能补上隐藏，requestHide 本身是幂等的
       if (now - this.leaveSince >= cfg.mouseLeaveDelay) this.emit('leave');
@@ -116,8 +121,12 @@ class MouseWatcher extends EventEmitter {
       this.leaveSince = 0;
     }
 
-    // 边缘窥视：需要「停留」而不是「路过」，防止误触发
-    if (this._inPeekZone(point)) {
+    // 边缘窥视：enter 模式下「恢复」只能靠老板键 / 托盘，否则会和移入隐藏打架；
+    // off 模式根本不会自动隐藏，也不需要窥视。
+    if (cfg.mouseHideMode !== 'leave') {
+      this.peekSince = 0;
+      this.peekFired = false;
+    } else if (this._inPeekZone(point)) {
       if (!this.peekSince) this.peekSince = now;
       if (!this.peekFired && now - this.peekSince >= cfg.peekDelay) {
         this.peekFired = true;

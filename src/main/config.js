@@ -14,7 +14,7 @@ const NUMERIC_BOUNDS = {
   peekDelay: [80, 2000],
   showGraceMs: [0, 10000],
   pollInterval: [16, 120],
-  enterHideWidth: [2, 40],
+  hideTriggerWidth: [2, 40],
   animationMs: [0, 600],
   opacity: [0.4, 1],
   zoom: [0.5, 2.5],
@@ -31,7 +31,7 @@ function clone(value) {
 }
 
 /** 当前配置结构版本。改动配置语义 / 默认值迁移时 +1，并在 MIGRATIONS 里补一条。 */
-const CONFIG_VERSION = 8;
+const CONFIG_VERSION = 9;
 
 /**
  * 旧默认值迁移表：key = 起始版本，value = 升到下一版的补丁函数（原地修改）。
@@ -93,7 +93,23 @@ const MIGRATIONS = {
   // 导致设置页两个模式都选不中。
   7: (d) => {
     if (!['leave', 'enter'].includes(d.mouseHideMode)) d.mouseHideMode = 'leave';
-    if (!['window', 'right', 'left', 'bottom'].includes(d.enterHideEdge)) d.enterHideEdge = 'window';
+    // 旧配置在这里可能已被 normalizeLegacyKeys 改名为 hideTrigger。
+    if (!['window', 'right', 'left', 'bottom'].includes(d.hideTrigger)) d.hideTrigger = 'window';
+    delete d.enterHideEdge;
+  },
+  // v8 -> v9（1.0.63 修订）：把「模式开关 + 移出开关」合并成一个三态开关，
+  // 并把触发区变成两种模式共用。旧配置里关掉移出隐藏的用户迁移成 off，
+  //  否则升级后会自动恢复自动隐藏，违背用户原来的选择。
+  8: (d) => {
+    if (d.hideOnMouseLeave === false && d.mouseHideMode === 'leave') d.mouseHideMode = 'off';
+    delete d.hideOnMouseLeave;
+    // 直接调用 migrateConfig 的测试会同时带着新旧键，这里以旧键为准。
+    if (d.enterHideEdge !== undefined) d.hideTrigger = d.enterHideEdge;
+    if (d.enterHideWidth !== undefined) d.hideTriggerWidth = d.enterHideWidth;
+    delete d.enterHideEdge;
+    delete d.enterHideWidth;
+    if (!['off', 'leave', 'enter'].includes(d.mouseHideMode)) d.mouseHideMode = 'leave';
+    if (!['window', 'right', 'left', 'bottom'].includes(d.hideTrigger)) d.hideTrigger = 'window';
   }
 };
 
@@ -123,6 +139,22 @@ function mergeKnown(base, patch) {
   return out;
 }
 
+/**
+ * mergeKnown 只认识 DEFAULT_CONFIG 里的键，旧键会在合并时丢掉。
+ * 所以重命名 / 合并配置键要先在「原始文件」上做一次归一化，再交给迁移表。
+ */
+function normalizeLegacyKeys(raw) {
+  const out = { ...(raw || {}) };
+  if (out.enterHideEdge !== undefined && out.hideTrigger === undefined) out.hideTrigger = out.enterHideEdge;
+  if (out.enterHideWidth !== undefined && out.hideTriggerWidth === undefined) out.hideTriggerWidth = out.enterHideWidth;
+  // 旧版「移出隐藏」开关关掉时，等价于现在的 off 模式，不能升级后悄悄恢复。
+  if (out.hideOnMouseLeave === false && out.mouseHideMode === 'leave') out.mouseHideMode = 'off';
+  delete out.enterHideEdge;
+  delete out.enterHideWidth;
+  delete out.hideOnMouseLeave;
+  return out;
+}
+
 class ConfigStore extends EventEmitter {
   constructor() {
     super();
@@ -138,7 +170,7 @@ class ConfigStore extends EventEmitter {
       const parsed = JSON.parse(raw);
       // 版本号必须读「文件里的原始值」：合并默认值后它永远等于当前版本
       prevVersion = Number(parsed && parsed.configVersion) || 0;
-      this.data = mergeKnown(clone(DEFAULT_CONFIG), parsed || {});
+      this.data = mergeKnown(clone(DEFAULT_CONFIG), normalizeLegacyKeys(parsed));
     } catch (_) {
       // 首次运行或配置损坏：静默回退到默认值，不弹错误框（避免暴露工具存在）
     }

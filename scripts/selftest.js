@@ -55,7 +55,7 @@ function check(name, fn) {
 
 function makeController() {
   const cfg = {
-    showGraceMs: 0, hideOnMouseLeave: true, hideOnBlur: false, blurDelay: 0, mousePadding: 18
+    showGraceMs: 0, mouseHideMode: 'leave', hideOnBlur: false, blurDelay: 0, mousePadding: 18
   };
   const ctx = {
     config: { get: () => cfg },

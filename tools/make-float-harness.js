@@ -61,7 +61,7 @@ window.__subs = {};
 window.__calls = [];
 const CFG = {
   zoom: 1, pureMode: false, resizable: true, hotkey: 'Alt+Q',
-  hideOnMouseLeave: false, muted: false, mirrorSource: '',
+  mouseHideMode: 'off', muted: false, mirrorSource: '',
   airplayRender: 'vnet', airplayNoPin: false
 };
 const st = {

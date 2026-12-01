@@ -71,25 +71,24 @@
       <!-- 隐藏 -->
       <section class="panel" id="panel-hide">
         <h2>隐藏</h2>
-        <p class="lead">按老板键藏起来；也可以让鼠标「移出」时自动收起，或者反过来——默认显示，鼠标「移入」就收起。</p>
+        <p class="lead">按老板键藏起来；自动隐藏只有「不自动 / 移出 / 移入」一个开关，两种模式共用同一块触发区，互不打架。</p>
         <div class="card">
           <div class="row"><div class="label"><b>老板键</b><small>按一次藏，再按一次现</small></div><div class="ctl"><button class="keycap" id="capHotkey" data-hotkey="hotkey" data-role="boss">Alt+Q</button></div></div>
           <div class="row"><div class="label"><b>设置快捷键</b><small>隐藏时也能打开本窗口</small></div><div class="ctl"><button class="keycap" id="capSettings" data-hotkey="settingsHotkey" data-role="settings">Alt+Shift+S</button></div></div>
-          <div class="row"><div class="label"><b>隐藏方式</b><small>移出隐藏：鼠标离开就收起，移回来自动恢复；移入隐藏：默认显示，鼠标碰到触发区就收起，只靠老板键/托盘唤回</small></div><div class="ctl seg"><label><input type="radio" name="mouseHideMode" value="leave" data-key="mouseHideMode"><span>移出隐藏</span></label><label><input type="radio" name="mouseHideMode" value="enter" data-key="mouseHideMode"><span>移入隐藏</span></label></div></div>
-          <div class="row" data-when="mouseHideMode=leave"><div class="label"><b>鼠标移出自动隐藏</b><small>离开窗口并停留一小会儿；刚启动时不会自动收起，第一次把鼠标移出后才开始生效</small></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="hideOnMouseLeave"><span></span></label></div></div>
-          <div class="row" data-when="mouseHideMode=enter"><div class="label"><b>隐藏触发位置</b><small>鼠标碰到哪里收起：小窗本身，或屏幕的右 / 左 / 底边</small></div><div class="ctl"><select data-key="enterHideEdge"><option value="window">小窗本身</option><option value="right">屏幕右边缘</option><option value="left">屏幕左边缘</option><option value="bottom">屏幕底部</option></select></div></div>
-          <div class="row" data-when="mouseHideMode=enter" data-hide-when="enterHideEdge=window"><div class="label"><b>边缘触发宽度</b><small>屏幕边缘那条热区的宽度</small></div><div class="ctl"><input type="range" data-key="enterHideWidth" min="2" max="40" step="1"><output></output></div></div>
-          <div class="row"><div class="label"><b>边缘窥视恢复</b><small>光标贴住屏幕边缘即可唤出</small></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="peekEnabled"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>自动隐藏方式</b><small>不自动：只靠老板键/托盘；移出：离开触发区一会儿收起，回来恢复；移入：默认显示，碰到触发区就收起，只靠老板键/托盘唤回</small></div><div class="ctl seg"><label><input type="radio" name="mouseHideMode" value="off" data-key="mouseHideMode"><span>不自动</span></label><label><input type="radio" name="mouseHideMode" value="leave" data-key="mouseHideMode"><span>移出隐藏</span></label><label><input type="radio" name="mouseHideMode" value="enter" data-key="mouseHideMode"><span>移入隐藏</span></label></div></div>
+          <div class="row" data-hide-when="mouseHideMode=off"><div class="label"><b>触发区位置</b><small>移出：离开它收起；移入：碰到它收起。可选小窗本身，或屏幕右 / 左 / 底边</small></div><div class="ctl"><select data-key="hideTrigger"><option value="window">小窗本身</option><option value="right">屏幕右边缘</option><option value="left">屏幕左边缘</option><option value="bottom">屏幕底部</option></select></div></div>
+          <div class="row" data-hide-when="mouseHideMode=off|hideTrigger=window"><div class="label"><b>边缘触发宽度</b><small>触发区贴屏幕边时，那条热区有多宽</small></div><div class="ctl"><input type="range" data-key="hideTriggerWidth" min="2" max="40" step="1"><output></output></div></div>
+          <div class="row" data-when="mouseHideMode=leave"><div class="label"><b>边缘窥视恢复</b><small>光标贴住屏幕边缘即可唤出</small></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="peekEnabled"><span></span></label></div></div>
           <div class="row"><div class="label"><b>失焦自动隐藏</b><small>切到别的窗口后收起</small></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="hideOnBlur"><span></span></label></div></div>
         </div>
         <div class="card">
           <details class="adv">
             <summary>手感微调（一般不用改）</summary>
-            <div class="row"><div class="label"><b>离开判定延时</b><small>防止快速划过误触发</small></div><div class="ctl"><input type="range" data-key="mouseLeaveDelay" min="80" max="1500" step="20"><output></output></div></div>
-            <div class="row"><div class="label"><b>命中区外扩</b><small>边缘容错像素</small></div><div class="ctl"><input type="range" data-key="mousePadding" min="0" max="60" step="2"><output></output></div></div>
-            <div class="row"><div class="label"><b>热区位置</b><small>贴在屏幕哪条边</small></div><div class="ctl"><select data-key="peekEdge"><option value="right">右</option><option value="left">左</option><option value="top">上</option><option value="bottom">下</option></select></div></div>
-            <div class="row"><div class="label"><b>热区宽度</b><small>太宽容易误触</small></div><div class="ctl"><input type="range" data-key="peekWidth" min="3" max="24" step="1"><output></output></div></div>
-            <div class="row"><div class="label"><b>停留时长</b><small>路过不算，需停留</small></div><div class="ctl"><input type="range" data-key="peekDelay" min="80" max="1200" step="20"><output></output></div></div>
+            <div class="row" data-when="mouseHideMode=leave"><div class="label"><b>离开判定延时</b><small>防止快速划过误触发</small></div><div class="ctl"><input type="range" data-key="mouseLeaveDelay" min="80" max="1500" step="20"><output></output></div></div>
+            <div class="row" data-when="mouseHideMode=leave" data-hide-when="hideTrigger=window"><div class="label"><b>命中区外扩</b><small>触发区是小窗时，边缘容错像素</small></div><div class="ctl"><input type="range" data-key="mousePadding" min="0" max="60" step="2"><output></output></div></div>
+            <div class="row" data-when="mouseHideMode=leave"><div class="label"><b>热区位置</b><small>贴在屏幕哪条边</small></div><div class="ctl"><select data-key="peekEdge"><option value="right">右</option><option value="left">左</option><option value="top">上</option><option value="bottom">下</option></select></div></div>
+            <div class="row" data-when="mouseHideMode=leave"><div class="label"><b>热区宽度</b><small>太宽容易误触</small></div><div class="ctl"><input type="range" data-key="peekWidth" min="3" max="24" step="1"><output></output></div></div>
+            <div class="row" data-when="mouseHideMode=leave"><div class="label"><b>停留时长</b><small>路过不算，需停留</small></div><div class="ctl"><input type="range" data-key="peekDelay" min="80" max="1200" step="20"><output></output></div></div>
             <div class="row"><div class="label"><b>唤出保护期</b><small>刚出现时不立刻收起</small></div><div class="ctl"><input type="range" data-key="showGraceMs" min="0" max="4000" step="100"><output></output></div></div>
             <div class="row"><div class="label"><b>失焦延时</b><small>切走多久才收起</small></div><div class="ctl"><input type="range" data-key="blurDelay" min="100" max="3000" step="100"><output></output></div></div>
             <div class="row"><div class="label"><b>光标轮询间隔</b><small>越小越灵敏，也越吃 CPU</small></div><div class="ctl"><input type="range" data-key="pollInterval" min="16" max="100" step="1"><output></output></div></div>
@@ -200,7 +199,7 @@
         <div class="card">
           <div class="about-block"><b>它是什么</b><p>winkox 是一扇随叫随到的小窗：开网页、看视频、接手机投屏，都在这块地方完成。鼠标移开它会自己收起，移回来或按快捷键就回来。</p></div>
           <div class="about-block"><b>投屏怎么用</b><p>点小窗上方的「开始接收」，PIN 会显示在画面中央；iPhone 控制中心 → 屏幕镜像 → 选这台电脑 → 输入 PIN。手机和电脑要连同一个 Wi-Fi，第一次启动时防火墙选「允许访问」。</p></div>
-          <div class="about-block"><b>本版更新（1.0.63）</b><p>软件更名为 <b>winkox</b>。新增「移入隐藏」模式：小窗默认一直显示，鼠标一碰它就收起，之后按老板键或点托盘再唤回；触发位置还能选小窗本身、屏幕右边、左边或底边。原来的「移出隐藏」模式保留，两种方式可在「隐藏」页随时切换。</p></div>
+          <div class="about-block"><b>本版更新（1.0.63）</b><p>软件更名为 <b>winkox</b>。隐藏改为一个开关：<b>不自动 / 移出隐藏 / 移入隐藏</b>；两种鼠标模式共用同一块触发区（小窗本身，或屏幕右 / 左 / 底边），切换模式时自动清理旧状态，互不干扰。移入隐藏只靠老板键或托盘唤回，边缘窥视只在移出隐藏里生效。</p></div>
         </div>
       </section>
 

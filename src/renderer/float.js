@@ -1474,7 +1474,9 @@
     zoom = clampZoom(cfg.zoom);
     pure = !!cfg.pureMode;
     document.body.classList.toggle('locked', cfg.resizable === false);
-    $('hint').textContent = `${cfg.hotkey} 收起 · ${cfg.hideOnMouseLeave ? '移出自动隐藏' : '仅快捷键隐藏'}`;
+    const modeHint = cfg.mouseHideMode === 'leave' ? '移出自动隐藏'
+      : cfg.mouseHideMode === 'enter' ? '移入自动隐藏' : '仅快捷键隐藏';
+    $('hint').textContent = `${cfg.hotkey} 收起 · ${modeHint}`;
     applyPure();
     applyMute();
     applyZoom();

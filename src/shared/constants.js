@@ -114,14 +114,15 @@ const DEFAULT_CONFIG = Object.freeze({
   // 隐藏与恢复
   hotkey: 'Alt+Q',
   settingsHotkey: 'Alt+Shift+S', // 托盘隐藏时仍能唤出设置
-  // 鼠标隐藏方式：
-  //   leave —— 原模式：光标离开小窗一会儿自动收起，移回来自动恢复；
-  //   enter —— 新模式：小窗默认显示，光标「移入」触发区即收起，只能靠老板键 / 托盘再唤回。
+  // 鼠标隐藏方式（唯一开关，不再有单独的「移出隐藏」开关）：
+  //   off   —— 完全不自动隐藏，只有老板键 / 托盘 / 手动能收起；
+  //   leave —— 光标离开触发区一会儿自动收起，回到触发区自动恢复；
+  //   enter —— 小窗默认显示，光标「移入」触发区即收起，只能靠老板键 / 托盘再唤回。
   mouseHideMode: 'leave',
-  // enter 模式的触发位置：window（小窗本身）/ right / left / bottom（屏幕右边、左边、底边）
-  enterHideEdge: 'window',
-  enterHideWidth: 6,      // 边缘触发区宽度（px），仅 enterHideEdge 为左右底时生效
-  hideOnMouseLeave: true,
+  // 两种模式共用同一块触发区：leave 看「离开它」，enter 看「进入它」。
+  // window（小窗本身）/ right / left / bottom（屏幕右边、左边、底边）
+  hideTrigger: 'window',
+  hideTriggerWidth: 6,    // 屏幕边缘触发区宽度（px），仅 hideTrigger 为左右底时生效
   mouseLeaveDelay: 320,
   mousePadding: 18,
   hideOnBlur: false,

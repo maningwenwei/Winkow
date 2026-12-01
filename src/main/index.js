@@ -175,6 +175,9 @@ function boot() {
       playback.sync(cfg);
       if (!ctx.isCapturing || !ctx.isCapturing()) hotkeys.apply();
       watcher.restart();
+      // 模式变了要立刻清掉旧模式留下的隐藏原因，否则会出现「切了模式还藏着」
+      // 或两种模式互相顶牛（移入藏下、移出又恢复）的情况。
+      controller.syncHideMode();
       if (ctx.syncLoginItem) ctx.syncLoginItem();
       windows.broadcast(CH.CONFIG, cfg);
       broadcastMode(cfg);

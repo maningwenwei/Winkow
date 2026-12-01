@@ -5,7 +5,8 @@
  *
  * 不用一个 boolean，而是维护「隐藏原因集合」：
  *   粘性原因  hotkey / tray / manual —— 必须由用户显式解除；
- *   自动原因  mouseLeave / blur     —— 条件反转时自动解除并恢复显示。
+ *   自动原因  mouseLeave / blur     —— 条件反转时自动解除并恢复显示；
+ *             mouseEnter            —— 移入隐藏专用，只能显式唤回，绝不自动解除。
  * 多个来源同时要求隐藏时互不覆盖；只有粘性原因都清空、自动原因也都解除，窗口才恢复。
  */
 const { EventEmitter } = require('events');
@@ -113,8 +114,10 @@ class HideController extends EventEmitter {
     else this.requestHide(reasonFor(source));
   }
 
-  /** 边缘窥视：只解除自动隐藏，绝不覆盖老板键（隐私语义）。 */
+  /** 边缘窥视：只解除「移出隐藏」，绝不覆盖老板键，也不干扰移入隐藏。 */
   peek() {
+    // 移入隐藏的语义是「只靠老板键 / 托盘唤回」，窥视若也解一次就会打架。
+    if (this.config.get().mouseHideMode !== 'leave') return;
     if (this.hasSticky() || !this.isHidden()) return;
     this.reasons.delete(REASON.MOUSE_LEAVE);
     this.reasons.delete(REASON.BLUR);
@@ -122,13 +125,36 @@ class HideController extends EventEmitter {
     if (this.reasons.size === 0) this._show('peek');
   }
 
+  /**
+   * 光标进入触发区。只有「移出隐藏」把它当作恢复 + 武装信号；
+   * 「移入隐藏」把它当作隐藏信号（走 onMouseEnter），off 则完全无视。
+   */
   onCursorInside(inside) {
     if (!inside) return;
-    // 移入隐藏模式下，「进入」是隐藏信号而不是恢复信号，交给 onMouseEnter 处理；
-    // 这里若仍执行 release(MOUSE_LEAVE) 会把刚藏起来的窗口又放出来。
-    if (this.config.get().mouseHideMode === 'enter') return;
+    if (this.config.get().mouseHideMode !== 'leave') return;
     this.autoArmed = true;
     this.release(REASON.MOUSE_LEAVE);
+  }
+
+  /**
+   * 模式切换后清掉已经不适用的隐藏原因，并让因旧模式而藏起来的窗口回来。
+   * 粘性原因（老板键 / 托盘 / 手动）一律保留，不能因为改设置就被偷偷放出来。
+   */
+  syncHideMode() {
+    const mode = this.config.get().mouseHideMode;
+    if (mode !== 'leave') {
+      this.reasons.delete(REASON.MOUSE_LEAVE);
+      this.autoArmed = false;
+    }
+    if (mode !== 'enter') this.reasons.delete(REASON.MOUSE_ENTER);
+    if (mode === 'off') {
+      this.reasons.delete(REASON.BLUR);
+      clearTimeout(this.blurTimer);
+    }
+    // 用 'mode-switch' 而不是 'auto'：恢复后不能算「已经武装」，
+    // 否则下一次鼠标离开（而不是重新进入）就会立刻把窗口收走。
+    if (this.isHidden() && !this.hasSticky() && this.reasons.size === 0) this._show('mode-switch');
+    else this.emit('change', this.snapshot());
   }
 
   /**
@@ -148,9 +174,8 @@ class HideController extends EventEmitter {
 
   onMouseLeave() {
     const cfg = this.config.get();
-    // 移入隐藏模式不响应「离开」：那边的语义正好相反，离开反而该保持显示
-    if (cfg.mouseHideMode === 'enter') return;
-    if (!cfg.hideOnMouseLeave) return;
+    // 只有「移出隐藏」响应离开；移入隐藏的离开反而该保持显示，off 则完全不动。
+    if (cfg.mouseHideMode !== 'leave') return;
     if (!this.canAutoHide(true)) return;
     this.requestHide(REASON.MOUSE_LEAVE);
   }
@@ -158,7 +183,8 @@ class HideController extends EventEmitter {
   onBlur() {
     clearTimeout(this.blurTimer);
     const cfg = this.config.get();
-    if (!cfg.hideOnBlur) return;
+    // off 模式禁用一切自动隐藏，包括失焦隐藏。
+    if (cfg.mouseHideMode === 'off' || !cfg.hideOnBlur) return;
     this.blurTimer = setTimeout(() => {
       if (this.canAutoHide(false)) this.requestHide(REASON.BLUR);
     }, cfg.blurDelay);

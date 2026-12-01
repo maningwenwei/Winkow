@@ -59,18 +59,24 @@ const rows = [
   // ---- 1.0.63：品牌更名 winkox + 「移入隐藏」模式 ----
   ['品牌更名 winkox（包名/产品名）', pkg.productName === 'winkox' || /productName[\s\S]{0,40}winkox/.test(read('package.json'))],
   ['仍残留 Winkow 旧品牌', !/Winkow/.test(constants + settings + floatHtml)],
-  ['配置有 mouseHideMode / enterHideEdge / enterHideWidth',
-    /mouseHideMode/.test(constants) && /enterHideEdge/.test(constants) && /enterHideWidth/.test(constants)],
-  ['hideController 有 onMouseEnter 入口', /onMouseEnter\s*\(/.test(hideCtl)],
-  ['移入隐藏只在 enter 模式生效', /onMouseEnter[\s\S]{0,200}?mouseHideMode !== 'enter'/.test(hideCtl)],
+  ['统一三态开关 mouseHideMode（off/leave/enter）',
+    /mouseHideMode/.test(constants) && ['off', 'leave', 'enter'].every((v) => settings.includes(`value="${v}"`))],
+  ['两种模式共用 hideTrigger / hideTriggerWidth',
+    /hideTrigger/.test(constants) && /hideTriggerWidth/.test(constants)],
+  ['重复的 hideOnMouseLeave 开关已移除',
+    !/hideOnMouseLeave/.test(settings) && !/hideOnMouseLeave/.test(constants)],
+  ['hideController 有 onMouseEnter 与 syncHideMode',
+    /onMouseEnter\s*\(/.test(hideCtl) && /syncHideMode\s*\(/.test(hideCtl)],
+  ['模式切换会调用 syncHideMode', /syncHideMode\(\)/.test(indexJs)],
   ['移入隐藏用 REASON.MOUSE_ENTER', /REASON\.MOUSE_ENTER/.test(hideCtl) && /MOUSE_ENTER/.test(constants)],
-  ['mouseWatcher 有 enter 判定与边沿触发',
-    /_inEnterZone\s*\(/.test(read('src/main/mouseWatcher.js')) && /emit\('enter'\)/.test(read('src/main/mouseWatcher.js'))],
+  ['mouseWatcher 有共用触发区与边沿触发',
+    /_inTriggerZone\s*\(/.test(read('src/main/mouseWatcher.js')) && /emit\('enter'\)/.test(read('src/main/mouseWatcher.js'))],
   ['主进程把 enter 事件接到 onMouseEnter', /on\('enter'[\s\S]{0,80}?onMouseEnter/.test(indexJs)],
-  ['设置页有移出/移入模式切换', /name="mouseHideMode"/.test(settings)],
+  ['触发区设置不再只在移入模式显示',
+    /data-key="hideTrigger"/.test(settings) && /data-hide-when="mouseHideMode=off"/.test(settings)],
   ['设置页可选小窗/右/左/底四个触发位',
-    /data-key="enterHideEdge"/.test(settings) && ['window', 'right', 'left', 'bottom'].every((v) => settings.includes(`value="${v}"`))],
-  ['设置页有触发边宽度滑杆', /data-key="enterHideWidth"/.test(settings)]
+    /data-key="hideTrigger"/.test(settings) && ['window', 'right', 'left', 'bottom'].every((v) => settings.includes(`value="${v}"`))],
+  ['设置页有触发边宽度滑杆', /data-key="hideTriggerWidth"/.test(settings)]
 ];
 
 let bad = 0;

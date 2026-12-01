@@ -107,7 +107,7 @@ async function run() {
     mode: 'web',
     webUrl: `http://127.0.0.1:${PORT}/`,
     rememberLastUrl: true,
-    hideOnMouseLeave: true,
+    mouseHideMode: 'leave',
     mouseLeaveDelay: 120,
     mousePadding: 6,
     peekEnabled: false,

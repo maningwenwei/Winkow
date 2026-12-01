@@ -124,7 +124,7 @@ const probe = (id) => `(() => {
     configVersion: 7,
     mode: 'idle',
     pureMode: true,
-    hideOnMouseLeave: false,
+    mouseHideMode: 'off',
     rememberHistory: true,
     firstRun: false,
     window: { x: 260, y: 180, width: 460, height: 340 }

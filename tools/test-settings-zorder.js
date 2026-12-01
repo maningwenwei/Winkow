@@ -110,7 +110,7 @@ async function until(fn, ms) {
     mode: 'idle',
     alwaysOnTop: true,
     pureMode: true,
-    hideOnMouseLeave: false,
+    mouseHideMode: 'off',
     firstRun: false,
     window: { x: 260, y: 180, width: 420, height: 300 }
   }, null, 2), 'utf8');

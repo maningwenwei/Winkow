@@ -89,7 +89,7 @@ process.on('exit', () => { if (!finished) restore(); });
     airplayBasePort: 7010,
     airplayReconnect: true,
     mouseLeaveDelay: 3000,
-    hideOnMouseLeave: false
+    mouseHideMode: 'off'
   };
   fs.writeFileSync(path.join(USER_DATA, 'moyu-config.json'), JSON.stringify(cfg, null, 2), 'utf8');
   try { fs.writeFileSync(diagFile, '', 'utf8'); } catch (_) {}
