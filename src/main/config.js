@@ -10,8 +10,6 @@ const NUMERIC_BOUNDS = {
   mouseLeaveDelay: [80, 3000],
   mousePadding: [0, 80],
   blurDelay: [0, 5000],
-  peekWidth: [3, 40],
-  peekDelay: [80, 2000],
   showGraceMs: [0, 10000],
   pollInterval: [16, 120],
   hideTriggerWidth: [2, 40],
@@ -31,7 +29,7 @@ function clone(value) {
 }
 
 /** 当前配置结构版本。改动配置语义 / 默认值迁移时 +1，并在 MIGRATIONS 里补一条。 */
-const CONFIG_VERSION = 9;
+const CONFIG_VERSION = 10;
 
 /**
  * 旧默认值迁移表：key = 起始版本，value = 升到下一版的补丁函数（原地修改）。
@@ -99,7 +97,7 @@ const MIGRATIONS = {
   },
   // v8 -> v9（1.0.63 修订）：把「模式开关 + 移出开关」合并成一个三态开关，
   // 并把触发区变成两种模式共用。旧配置里关掉移出隐藏的用户迁移成 off，
-  //  否则升级后会自动恢复自动隐藏，违背用户原来的选择。
+  // 否则升级后会自动恢复自动隐藏，违背用户原来的选择。
   8: (d) => {
     if (d.hideOnMouseLeave === false && d.mouseHideMode === 'leave') d.mouseHideMode = 'off';
     delete d.hideOnMouseLeave;
@@ -110,6 +108,14 @@ const MIGRATIONS = {
     delete d.enterHideWidth;
     if (!['off', 'leave', 'enter'].includes(d.mouseHideMode)) d.mouseHideMode = 'leave';
     if (!['window', 'right', 'left', 'bottom'].includes(d.hideTrigger)) d.hideTrigger = 'window';
+  },
+  // v9 -> v10：移除「边缘窥视恢复」。屏幕边缘热区现在只服务于隐藏触发区，
+  // 不再有一个反向的恢复入口和它抢同一个位置。
+  9: (d) => {
+    delete d.peekEnabled;
+    delete d.peekEdge;
+    delete d.peekWidth;
+    delete d.peekDelay;
   }
 };
 

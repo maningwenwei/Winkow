@@ -43,8 +43,6 @@ console.log('\n--- 不自动隐藏（off）---');
   controller.onMouseLeave();
   controller.onMouseEnter();
   ok('鼠标进出都不收起', calls.hide === 0 && controller.state === STATE.VISIBLE, `hide=${calls.hide}`);
-  controller.peek();
-  ok('边缘窥视在 off 模式无效（本就不会隐藏）', calls.show === 1, `show=${calls.show}`);
   cfg.hideOnBlur = true;
   controller.onBlur();
   ok('off 模式连失焦隐藏也停用', calls.hide === 0);
@@ -81,8 +79,6 @@ console.log('\n--- 移入隐藏（enter）---');
   ok('光标在窗口上也不会自己恢复', controller.isHidden(), controller.state);
   controller.onMouseLeave();
   ok('离开也不会自己恢复（只能老板键）', controller.isHidden());
-  controller.peek();
-  ok('边缘窥视不会解除移入隐藏', controller.isHidden());
   controller.forceShow('hotkey');
   ok('老板键唤回', calls.show >= 2 && controller.state === STATE.VISIBLE, `show=${calls.show}`);
   ok('唤回后原因清空', controller.reasons.size === 0);
@@ -191,10 +187,12 @@ console.log('\n--- 触发区几何（_inTriggerZone）---');
 console.log('\n--- 配置默认值与迁移 ---');
 {
   const { CONFIG_VERSION, migrateConfig } = require('../src/main/config');
-  ok('CONFIG_VERSION = 9', CONFIG_VERSION === 9, CONFIG_VERSION);
+  ok('CONFIG_VERSION = 10', CONFIG_VERSION === 10, CONFIG_VERSION);
   ok('默认 mouseHideMode = leave', DEFAULT_CONFIG.mouseHideMode === 'leave');
   ok('默认 hideTrigger = window', DEFAULT_CONFIG.hideTrigger === 'window');
   ok('旧的重复开关已移除', !('hideOnMouseLeave' in DEFAULT_CONFIG));
+  ok('边缘窥视相关键已移除',
+    !['peekEnabled', 'peekEdge', 'peekWidth', 'peekDelay'].some((k) => k in DEFAULT_CONFIG));
 
   const d = { ...DEFAULT_CONFIG, configVersion: 8, mouseHideMode: 'off', hideTrigger: 'bogus' };
   migrateConfig(d, 8);
@@ -211,6 +209,14 @@ console.log('\n--- 配置默认值与迁移 ---');
   ok('旧 enterHideEdge 迁移为 hideTrigger', d2.hideTrigger === 'bottom', d2.hideTrigger);
   ok('旧 enterHideWidth 迁移为 hideTriggerWidth', d2.hideTriggerWidth === 12, d2.hideTriggerWidth);
   ok('旧键被清掉', !('hideOnMouseLeave' in d2) && !('enterHideEdge' in d2) && !('enterHideWidth' in d2));
+
+  const d3 = {
+    ...DEFAULT_CONFIG, configVersion: 9,
+    peekEnabled: true, peekEdge: 'right', peekWidth: 6, peekDelay: 260
+  };
+  migrateConfig(d3, 9);
+  ok('v9→v10 清掉边缘窥视配置',
+    !['peekEnabled', 'peekEdge', 'peekWidth', 'peekDelay'].some((k) => k in d3));
 }
 
 console.log(`\n${fails.length ? 'FAILED' : 'PASS'}: ${pass} PASS / ${fails.length} FAIL`);

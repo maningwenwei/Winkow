@@ -127,10 +127,6 @@ const DEFAULT_CONFIG = Object.freeze({
   mousePadding: 18,
   hideOnBlur: false,
   blurDelay: 700,
-  peekEnabled: true,
-  peekEdge: 'right',
-  peekWidth: 6,
-  peekDelay: 260,
   showGraceMs: 1200,
   pollInterval: 33,
   // 外观与动画

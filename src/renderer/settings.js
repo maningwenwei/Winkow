@@ -14,8 +14,8 @@
   let msgTimer = null;
 
   const UNIT = {
-    animationMs: 'ms', mouseLeaveDelay: 'ms', peekDelay: 'ms', showGraceMs: 'ms',
-    blurDelay: 'ms', pollInterval: 'ms', mousePadding: 'px', peekWidth: 'px',
+    animationMs: 'ms', mouseLeaveDelay: 'ms', showGraceMs: 'ms',
+    blurDelay: 'ms', pollInterval: 'ms', mousePadding: 'px',
     hideTriggerWidth: 'px'
   };
 

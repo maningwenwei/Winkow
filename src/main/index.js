@@ -610,7 +610,6 @@ function boot() {
     watcher.on('inside', (inside) => controller.onCursorInside(inside));
     watcher.on('leave', () => controller.onMouseLeave());
     watcher.on('enter', () => controller.onMouseEnter());
-    watcher.on('peek', () => controller.peek());
     config.on('change', (cfg) => applyConfig(cfg));
     hotkeys.on('applied', (result) => {
       const failed = result.filter((item) => !item.ok);

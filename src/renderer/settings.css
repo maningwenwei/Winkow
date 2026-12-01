@@ -236,6 +236,9 @@ h2 { font-size: 17px; margin: 0 0 4px; letter-spacing: .4px; }
 .label { flex: 1; min-width: 0; }
 .label b { display: block; font-size: 11.5px; font-weight: 650; }
 .label small { display: block; font-size: 9.5px; color: var(--soft); margin-top: 3px; line-height: 1.5; }
+/* 设置项说明不再占一行，改成名字右边的小问号；原生 title 负责悬浮提示。 */
+.help { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; margin-left: 6px; border: 1px solid var(--line); border-radius: 50%; color: var(--soft); font-size: 9px; font-weight: 700; line-height: 1; vertical-align: middle; cursor: help; }
+.help:hover { color: var(--text); border-color: var(--violet); background: var(--glass-hi); }
 .ctl { flex: 0 0 168px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .row.col .ctl { flex: initial; }
 

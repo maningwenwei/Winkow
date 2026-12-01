@@ -110,7 +110,6 @@ async function run() {
     mouseHideMode: 'leave',
     mouseLeaveDelay: 120,
     mousePadding: 6,
-    peekEnabled: false,
     muted: true,
     pauseOnHide: true,
     window: { x: 620, y: 320, width: 420, height: 300 }

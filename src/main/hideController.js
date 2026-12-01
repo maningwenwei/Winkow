@@ -114,17 +114,6 @@ class HideController extends EventEmitter {
     else this.requestHide(reasonFor(source));
   }
 
-  /** 边缘窥视：只解除「移出隐藏」，绝不覆盖老板键，也不干扰移入隐藏。 */
-  peek() {
-    // 移入隐藏的语义是「只靠老板键 / 托盘唤回」，窥视若也解一次就会打架。
-    if (this.config.get().mouseHideMode !== 'leave') return;
-    if (this.hasSticky() || !this.isHidden()) return;
-    this.reasons.delete(REASON.MOUSE_LEAVE);
-    this.reasons.delete(REASON.BLUR);
-    this.reasons.delete(REASON.MOUSE_ENTER);
-    if (this.reasons.size === 0) this._show('peek');
-  }
-
   /**
    * 光标进入触发区。只有「移出隐藏」把它当作恢复 + 武装信号；
    * 「移入隐藏」把它当作隐藏信号（走 onMouseEnter），off 则完全无视。

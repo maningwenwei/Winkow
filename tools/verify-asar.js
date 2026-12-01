@@ -76,7 +76,15 @@ const rows = [
     /data-key="hideTrigger"/.test(settings) && /data-hide-when="mouseHideMode=off"/.test(settings)],
   ['设置页可选小窗/右/左/底四个触发位',
     /data-key="hideTrigger"/.test(settings) && ['window', 'right', 'left', 'bottom'].every((v) => settings.includes(`value="${v}"`))],
-  ['设置页有触发边宽度滑杆', /data-key="hideTriggerWidth"/.test(settings)]
+  ['设置页有触发边宽度滑杆', /data-key="hideTriggerWidth"/.test(settings)],
+  // ---- 1.0.63 修订：移除边缘窥视，说明改成问号悬浮提示 ----
+  ['边缘窥视恢复已移除',
+    !/peekEnabled|peekEdge|peekWidth|peekDelay|_inPeekZone/.test(constants + settings + read('src/main/mouseWatcher.js'))],
+  ['CONFIG_VERSION = 10', /CONFIG_VERSION = 10/.test(read('src/main/config.js'))],
+  ['设置项说明不再明文占一行',
+    (settings.match(/class="help"/g) || []).length >= 40 &&
+    !/<div class="label"><b>[^<]*<\/b>\s*<small>/.test(settings)],
+  ['问号提示样式已打包', /\.help\s*\{/.test(read('src/renderer/settings.css'))]
 ];
 
 let bad = 0;

@@ -1,9 +1,9 @@
 'use strict';
 
 /**
- * 光标侦测：单一低频轮询（默认 30Hz）同时服务两件事
- *   1) 离开浮窗命中区 -> 自动隐藏
- *   2) 停留在屏幕边缘热区 -> 边缘窥视恢复
+ * 光标侦测：单一低频轮询（默认 30Hz），只做一件事——判断光标是否在同一块
+ * 隐藏触发区内。移出模式看「离开它」，移入模式看「进入它」，不再有第二个
+ * 屏幕边缘恢复入口，避免两种信号抢同一条热区。
  *
  * 采用「电平触发」而非边沿触发：每个 tick 都把当前状态与控制器对齐，
  * 因此显式唤出 / 多原因叠加 / 中途改配置都不会让状态机卡死。
@@ -20,8 +20,6 @@ class MouseWatcher extends EventEmitter {
     this.timer = null;
     this.lastInside = null;
     this.leaveSince = 0;
-    this.peekSince = 0;
-    this.peekFired = false;
     this.zoneHit = false;
   }
 
@@ -45,20 +43,6 @@ class MouseWatcher extends EventEmitter {
   /** 光标所在显示器的工作区。单独抽出来，便于测试时替换。 */
   _workArea(point) {
     return screen.getDisplayNearestPoint(point).workArea;
-  }
-
-  _inPeekZone(point) {
-    const cfg = this.config.get();
-    if (!cfg.peekEnabled) return false;
-    const area = this._workArea(point);
-    const w = cfg.peekWidth;
-    switch (cfg.peekEdge) {
-      case 'left':   return point.x >= area.x && point.x <= area.x + w;
-      case 'right':  return point.x >= area.x + area.width - w && point.x <= area.x + area.width;
-      case 'top':    return point.y >= area.y && point.y <= area.y + w;
-      case 'bottom': return point.y >= area.y + area.height - w && point.y <= area.y + area.height;
-      default:       return false;
-    }
   }
 
   /**
@@ -119,22 +103,6 @@ class MouseWatcher extends EventEmitter {
       if (now - this.leaveSince >= cfg.mouseLeaveDelay) this.emit('leave');
     } else {
       this.leaveSince = 0;
-    }
-
-    // 边缘窥视：enter 模式下「恢复」只能靠老板键 / 托盘，否则会和移入隐藏打架；
-    // off 模式根本不会自动隐藏，也不需要窥视。
-    if (cfg.mouseHideMode !== 'leave') {
-      this.peekSince = 0;
-      this.peekFired = false;
-    } else if (this._inPeekZone(point)) {
-      if (!this.peekSince) this.peekSince = now;
-      if (!this.peekFired && now - this.peekSince >= cfg.peekDelay) {
-        this.peekFired = true;
-        this.emit('peek');
-      }
-    } else {
-      this.peekSince = 0;
-      this.peekFired = false;
     }
   }
 

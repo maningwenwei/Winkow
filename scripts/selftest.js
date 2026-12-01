@@ -77,14 +77,12 @@ check('首次启动进入可见态', () => {
   c.boot();
   assert.strictEqual(c.state, 'visible');
 });
-check('老板键隐藏 / 再按恢复，且边缘窥视不能覆盖老板键', () => {
+check('老板键隐藏 / 再按恢复', () => {
   const c = makeController();
   c.boot();
   c.toggle('hotkey');
   assert.strictEqual(c.state, 'hidden');
   assert.ok(c.reasons.has('hotkey'));
-  c.peek();
-  assert.strictEqual(c.state, 'hidden');
   c.toggle('hotkey');
   assert.strictEqual(c.state, 'visible');
   assert.strictEqual(c.reasons.size, 0);
@@ -126,14 +124,20 @@ check('显式唤出后自动隐藏需重新武装', () => {
 });
 
 console.log('[2] 光标几何判定');
-check('命中区外扩 / 边缘热区', () => {
-  const cfg = { mousePadding: 18, peekEnabled: true, peekEdge: 'right', peekWidth: 6, pollInterval: 33, mouseLeaveDelay: 320, peekDelay: 260 };
+check('命中区外扩 / 屏幕边缘触发区', () => {
+  const cfg = {
+    mouseHideMode: 'leave', mousePadding: 18, hideTrigger: 'window', hideTriggerWidth: 6,
+    pollInterval: 33, mouseLeaveDelay: 320
+  };
   const w = new MouseWatcher({ get: () => cfg }, { bounds: () => ({ x: 100, y: 100, width: 300, height: 200 }) }, {});
   assert.strictEqual(w._inWindow({ x: 150, y: 150 }), true);
   assert.strictEqual(w._inWindow({ x: 410, y: 150 }), true);  // 右侧外扩内
   assert.strictEqual(w._inWindow({ x: 0, y: 0 }), false);
-  assert.strictEqual(w._inPeekZone({ x: 1917, y: 500 }), true);
-  assert.strictEqual(w._inPeekZone({ x: 1000, y: 500 }), false);
+  assert.strictEqual(w._inTriggerZone({ x: 410, y: 150 }), true);
+  w._workArea = () => ({ x: 0, y: 0, width: 1920, height: 1080 });
+  w.config = { get: () => ({ ...cfg, hideTrigger: 'right' }) };
+  assert.strictEqual(w._inTriggerZone({ x: 1917, y: 500 }), true);
+  assert.strictEqual(w._inTriggerZone({ x: 1000, y: 500 }), false);
 });
 
 console.log('[3] 配置持久化与脱敏');
