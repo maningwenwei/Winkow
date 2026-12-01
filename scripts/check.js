@@ -60,6 +60,9 @@ for (const [js, html] of [
   ['src/renderer/settings.js', 'src/renderer/settings.html']
 ]) {
   const ids = new Set([...read(html).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  // 有些节点是用 JS 现造的（get-or-create，比如「加载更多」按钮），
+  // 它们不在 HTML 里，但同一文件里有 `el.id = 'xxx'` 赋值，算合法来源。
+  for (const match of read(js).matchAll(/\.id\s*=\s*'([^']+)'/g)) ids.add(match[1]);
   for (const match of read(js).matchAll(/\$\('([^']+)'\)/g)) {
     if (!ids.has(match[1])) errors.push(`${js} references missing #${match[1]}`);
   }

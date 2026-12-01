@@ -13,9 +13,9 @@ const { spawn, execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const ELECTRON = path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
-// 设 WINKOW_EXE 可以直接测打包后的 Winkow.exe（asar 版），不设则跑源码
-const EXE = process.env.WINKOW_EXE || ELECTRON;
-const ARGS = process.env.WINKOW_EXE ? [] : ['.'];
+// 设 WINKOX_EXE 可以直接测打包后的 winkox.exe（asar 版），不设则跑源码
+const EXE = process.env.WINKOX_EXE || ELECTRON;
+const ARGS = process.env.WINKOX_EXE ? [] : ['.'];
 const PORT = 9466;
 const SHOT = process.argv[2] || '';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -116,7 +116,7 @@ const MEASURE = `(() => {
 })()`;
 
 (async () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'winkow-webbar-'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'winkox-webbar-'));
   fs.writeFileSync(path.join(tmp, 'moyu-config.json'), JSON.stringify({
     configVersion: 7,
     mode: 'idle',

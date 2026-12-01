@@ -55,7 +55,22 @@ const rows = [
     !/clip-path:/.test((flat(floatCss).match(/body\.pure\.mode-web\.webbar\{[^}]*\}/) || [''])[0])],
   ['展开动画的 clip 在内层 .webbar-body 上',
     /clip-path:inset\(00100%0\)/.test((flat(floatCss).match(/body\.pure\.mode-web\.webbar-body\{[^}]*\}/) || [''])[0])],
-  ['面板定位相对外层（不再 calc(100% + 6px)）', !/top:calc\(100%\+6px\)/.test(flat(floatCss))]
+  ['面板定位相对外层（不再 calc(100% + 6px)）', !/top:calc\(100%\+6px\)/.test(flat(floatCss))],
+  // ---- 1.0.63：品牌更名 winkox + 「移入隐藏」模式 ----
+  ['品牌更名 winkox（包名/产品名）', pkg.productName === 'winkox' || /productName[\s\S]{0,40}winkox/.test(read('package.json'))],
+  ['仍残留 Winkow 旧品牌', !/Winkow/.test(constants + settings + floatHtml)],
+  ['配置有 mouseHideMode / enterHideEdge / enterHideWidth',
+    /mouseHideMode/.test(constants) && /enterHideEdge/.test(constants) && /enterHideWidth/.test(constants)],
+  ['hideController 有 onMouseEnter 入口', /onMouseEnter\s*\(/.test(hideCtl)],
+  ['移入隐藏只在 enter 模式生效', /onMouseEnter[\s\S]{0,200}?mouseHideMode !== 'enter'/.test(hideCtl)],
+  ['移入隐藏用 REASON.MOUSE_ENTER', /REASON\.MOUSE_ENTER/.test(hideCtl) && /MOUSE_ENTER/.test(constants)],
+  ['mouseWatcher 有 enter 判定与边沿触发',
+    /_inEnterZone\s*\(/.test(read('src/main/mouseWatcher.js')) && /emit\('enter'\)/.test(read('src/main/mouseWatcher.js'))],
+  ['主进程把 enter 事件接到 onMouseEnter', /on\('enter'[\s\S]{0,80}?onMouseEnter/.test(indexJs)],
+  ['设置页有移出/移入模式切换', /name="mouseHideMode"/.test(settings)],
+  ['设置页可选小窗/右/左/底四个触发位',
+    /data-key="enterHideEdge"/.test(settings) && ['window', 'right', 'left', 'bottom'].every((v) => settings.includes(`value="${v}"`))],
+  ['设置页有触发边宽度滑杆', /data-key="enterHideWidth"/.test(settings)]
 ];
 
 let bad = 0;

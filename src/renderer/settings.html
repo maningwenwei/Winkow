@@ -10,7 +10,7 @@
       window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   </script>
   <link rel="stylesheet" href="settings.css">
-  <title>Winkow · 设置</title>
+  <title>winkox · 设置</title>
 </head>
 <body>
 <div class="win">
@@ -20,7 +20,7 @@
         <!-- 与浮窗头像 / 应用图标是同一只小狐狸 -->
         <img src="../../assets/fox-logo.png" alt="">
       </span>
-      <div><b>Winkow</b><small>设置</small></div>
+      <div><b>winkox</b><small>设置</small></div>
     </div>
     <button class="x" id="btnClose" title="关闭设置">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -71,11 +71,14 @@
       <!-- 隐藏 -->
       <section class="panel" id="panel-hide">
         <h2>隐藏</h2>
-        <p class="lead">按老板键藏起来，或者让鼠标离开时自动收好。</p>
+        <p class="lead">按老板键藏起来；也可以让鼠标「移出」时自动收起，或者反过来——默认显示，鼠标「移入」就收起。</p>
         <div class="card">
           <div class="row"><div class="label"><b>老板键</b><small>按一次藏，再按一次现</small></div><div class="ctl"><button class="keycap" id="capHotkey" data-hotkey="hotkey" data-role="boss">Alt+Q</button></div></div>
           <div class="row"><div class="label"><b>设置快捷键</b><small>隐藏时也能打开本窗口</small></div><div class="ctl"><button class="keycap" id="capSettings" data-hotkey="settingsHotkey" data-role="settings">Alt+Shift+S</button></div></div>
-          <div class="row"><div class="label"><b>鼠标移出自动隐藏</b><small>离开窗口并停留一小会儿；刚启动时不会自动收起，第一次把鼠标移出后才开始生效</small></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="hideOnMouseLeave"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>隐藏方式</b><small>移出隐藏：鼠标离开就收起，移回来自动恢复；移入隐藏：默认显示，鼠标碰到触发区就收起，只靠老板键/托盘唤回</small></div><div class="ctl seg"><label><input type="radio" name="mouseHideMode" value="leave" data-key="mouseHideMode"><span>移出隐藏</span></label><label><input type="radio" name="mouseHideMode" value="enter" data-key="mouseHideMode"><span>移入隐藏</span></label></div></div>
+          <div class="row" data-when="mouseHideMode=leave"><div class="label"><b>鼠标移出自动隐藏</b><small>离开窗口并停留一小会儿；刚启动时不会自动收起，第一次把鼠标移出后才开始生效</small></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="hideOnMouseLeave"><span></span></label></div></div>
+          <div class="row" data-when="mouseHideMode=enter"><div class="label"><b>隐藏触发位置</b><small>鼠标碰到哪里收起：小窗本身，或屏幕的右 / 左 / 底边</small></div><div class="ctl"><select data-key="enterHideEdge"><option value="window">小窗本身</option><option value="right">屏幕右边缘</option><option value="left">屏幕左边缘</option><option value="bottom">屏幕底部</option></select></div></div>
+          <div class="row" data-when="mouseHideMode=enter" data-hide-when="enterHideEdge=window"><div class="label"><b>边缘触发宽度</b><small>屏幕边缘那条热区的宽度</small></div><div class="ctl"><input type="range" data-key="enterHideWidth" min="2" max="40" step="1"><output></output></div></div>
           <div class="row"><div class="label"><b>边缘窥视恢复</b><small>光标贴住屏幕边缘即可唤出</small></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="peekEnabled"><span></span></label></div></div>
           <div class="row"><div class="label"><b>失焦自动隐藏</b><small>切到别的窗口后收起</small></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="hideOnBlur"><span></span></label></div></div>
         </div>
@@ -193,11 +196,11 @@
       <!-- 关于 -->
       <section class="panel" id="panel-about">
         <h2>关于</h2>
-        <p class="lead">Winkow · <span id="appVersion">—</span> · Windows</p>
+        <p class="lead">winkox · <span id="appVersion">—</span> · Windows</p>
         <div class="card">
-          <div class="about-block"><b>它是什么</b><p>Winkow 是一扇随叫随到的小窗：开网页、看视频、接手机投屏，都在这块地方完成。鼠标移开它会自己收起，移回来或按快捷键就回来。</p></div>
+          <div class="about-block"><b>它是什么</b><p>winkox 是一扇随叫随到的小窗：开网页、看视频、接手机投屏，都在这块地方完成。鼠标移开它会自己收起，移回来或按快捷键就回来。</p></div>
           <div class="about-block"><b>投屏怎么用</b><p>点小窗上方的「开始接收」，PIN 会显示在画面中央；iPhone 控制中心 → 屏幕镜像 → 选这台电脑 → 输入 PIN。手机和电脑要连同一个 Wi-Fi，第一次启动时防火墙选「允许访问」。</p></div>
-          <div class="about-block"><b>本版更新（1.0.62）</b><p>修好收藏夹和历史记录打不开的问题。隐藏边框时，页面上方那条导航栏是「从上边缘往下长出来」的，这个展开动画会把挂在它下面的下拉面板一起裁掉；现在面板已经挪到动画之外，收藏、历史以及「更多」菜单都能正常弹出。</p></div>
+          <div class="about-block"><b>本版更新（1.0.63）</b><p>软件更名为 <b>winkox</b>。新增「移入隐藏」模式：小窗默认一直显示，鼠标一碰它就收起，之后按老板键或点托盘再唤回；触发位置还能选小窗本身、屏幕右边、左边或底边。原来的「移出隐藏」模式保留，两种方式可在「隐藏」页随时切换。</p></div>
         </div>
       </section>
 

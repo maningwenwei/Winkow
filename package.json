@@ -1,8 +1,10 @@
 {
   "name": "moyu-float",
-  "productName": "Winkow",
-  "version": "1.0.62",
-  "description": "Winkow",
+  "productName": "winkox",
+  "version": "1.0.63",
+  "description": "winkox",
+  "author": "maningwenwei",
+  "license": "MIT",
   "main": "src/main/index.js",
   "private": true,
   "engines": {
@@ -15,7 +17,7 @@
   },
   "build": {
     "appId": "com.moyufloat.float",
-    "productName": "Winkow",
+    "productName": "winkox",
     "directories": {
       "output": "dist"
     },
@@ -55,14 +57,14 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Winkow",
+      "shortcutName": "winkox",
       "installerIcon": "assets/icon.ico",
       "uninstallerIcon": "assets/icon.ico",
       "installerHeaderIcon": "assets/icon.ico",
-      "artifactName": "Winkow-${version}-Setup.${ext}"
+      "artifactName": "winkox-${version}-Setup.${ext}"
     },
     "portable": {
-      "artifactName": "Winkow-${version}-portable.${ext}"
+      "artifactName": "winkox-${version}-portable.${ext}"
     }
   }
 }

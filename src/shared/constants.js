@@ -88,6 +88,9 @@ const REASON = Object.freeze({
   TRAY: 'tray',
   MANUAL: 'manual',
   MOUSE_LEAVE: 'mouseLeave',
+  // 移入隐藏（反向模式）：光标碰到触发区就把小窗收走。它只由老板键 /
+  // 托盘显式解除，不会像 mouseLeave 那样条件反转就自己恢复。
+  MOUSE_ENTER: 'mouseEnter',
   BLUR: 'blur'
 });
 
@@ -111,6 +114,13 @@ const DEFAULT_CONFIG = Object.freeze({
   // 隐藏与恢复
   hotkey: 'Alt+Q',
   settingsHotkey: 'Alt+Shift+S', // 托盘隐藏时仍能唤出设置
+  // 鼠标隐藏方式：
+  //   leave —— 原模式：光标离开小窗一会儿自动收起，移回来自动恢复；
+  //   enter —— 新模式：小窗默认显示，光标「移入」触发区即收起，只能靠老板键 / 托盘再唤回。
+  mouseHideMode: 'leave',
+  // enter 模式的触发位置：window（小窗本身）/ right / left / bottom（屏幕右边、左边、底边）
+  enterHideEdge: 'window',
+  enterHideWidth: 6,      // 边缘触发区宽度（px），仅 enterHideEdge 为左右底时生效
   hideOnMouseLeave: true,
   mouseLeaveDelay: 320,
   mousePadding: 18,
@@ -154,7 +164,7 @@ const DEFAULT_CONFIG = Object.freeze({
   trayVisible: true,
   autoStart: false,
   // iOS 屏幕镜像（AirPlay 接收引擎，可选组件；默认全部关闭/不外联）
-  airplayName: 'Winkow',            // iPhone「屏幕镜像」里显示的设备名
+  airplayName: 'winkox',            // iPhone「屏幕镜像」里显示的设备名
   airplayPin: '',                 // 空 = 每次启动随机 4 位
   // 免 PIN 兼容模式：不带 -pin 启动引擎，客户端走「不做配对」的旧路径。
   // 带 -pin 时引擎会与 iPhone 协商共享密钥；若这一步出问题，未加密的 SPS/PPS

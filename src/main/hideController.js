@@ -118,17 +118,39 @@ class HideController extends EventEmitter {
     if (this.hasSticky() || !this.isHidden()) return;
     this.reasons.delete(REASON.MOUSE_LEAVE);
     this.reasons.delete(REASON.BLUR);
+    this.reasons.delete(REASON.MOUSE_ENTER);
     if (this.reasons.size === 0) this._show('peek');
   }
 
   onCursorInside(inside) {
     if (!inside) return;
+    // 移入隐藏模式下，「进入」是隐藏信号而不是恢复信号，交给 onMouseEnter 处理；
+    // 这里若仍执行 release(MOUSE_LEAVE) 会把刚藏起来的窗口又放出来。
+    if (this.config.get().mouseHideMode === 'enter') return;
     this.autoArmed = true;
     this.release(REASON.MOUSE_LEAVE);
   }
 
+  /**
+   * 移入隐藏（反向模式）：光标碰到触发区 → 收起。
+   * 不要求 autoArmed：进入是一次明确动作，不像「离开」那样会在启动时误判；
+   * 但仍受唤出保护期 / 投屏抑制 / 粘性隐藏约束，避免刚唤回就又被吞掉。
+   */
+  onMouseEnter() {
+    const cfg = this.config.get();
+    if (cfg.mouseHideMode !== 'enter') return;
+    if (this.state !== STATE.VISIBLE) return;
+    if (Date.now() < this.suppressUntil) return;
+    if (this.hasSticky()) return;
+    if (this.autoHideSuppressed) return;
+    this.requestHide(REASON.MOUSE_ENTER);
+  }
+
   onMouseLeave() {
-    if (!this.config.get().hideOnMouseLeave) return;
+    const cfg = this.config.get();
+    // 移入隐藏模式不响应「离开」：那边的语义正好相反，离开反而该保持显示
+    if (cfg.mouseHideMode === 'enter') return;
+    if (!cfg.hideOnMouseLeave) return;
     if (!this.canAutoHide(true)) return;
     this.requestHide(REASON.MOUSE_LEAVE);
   }

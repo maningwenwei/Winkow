@@ -9,7 +9,7 @@
  *   5) 卡片 10% 白填充 + 20% 白描边、hover 提亮 + 紫色光晕
  *   6) 500ms ease-out + 上浮 + 1.02 放大
  *   7) 待机大图 / logo / 图标 / 观看页都来自用户给的两张小狐狸
- *   8) 品牌名统一为 Winkow，且功能契约（hidden / 纯净模式）没被改掉
+ *   8) 品牌名统一为 winkox，且功能契约（hidden / 纯净模式）没被改掉
  *
  *   node scripts/probe-visual-theme.js
  */
@@ -92,9 +92,11 @@ ok('只保留 inset 白色高光与紫色光晕',
 // ---- 3) 去掉耳朵，顶部留把手 ----
 ok('两个小耳朵（.ears）已从结构与样式中移除',
   !floatHtml.includes('class="ears"') && !/\.ears\b/.test(floatCss));
+// 1.0.58 起窗口拖动改为自绘（pointer 事件 + IPC），透明窗口上
+// -webkit-app-region: drag 在 Windows 不可靠，因此这里断言的是 no-drag + pointer-events:auto。
 ok('顶部整条留白是可拖拽把手',
   floatHtml.includes('class="drag-strip"') &&
-  /\.drag-strip\s*\{[^}]*-webkit-app-region:\s*drag[^}]*pointer-events:\s*auto/.test(floatCss) &&
+  /\.drag-strip\s*\{[^}]*-webkit-app-region:\s*no-drag[^}]*pointer-events:\s*auto/.test(floatCss) &&
   floatCss.includes('body.pure .drag-strip'));
 ok('把手本身是 200% 渐变短横，hover 也会滑动',
   /\.drag-strip i\s*\{[^}]*background-size:\s*200%\s*100%/.test(floatCss) &&
@@ -172,13 +174,13 @@ ok('抠图脚本可复现，源图留在 fixtures（不进安装包）',
 // ---- 8) 命名与功能契约 ----
 // 版本号不写死：每次升版都来这儿改一个字，探针早晚会在「忘了同步关于页」时
 // 假失败一次，久了就没人信它了。这里只锁「形如 x.y.z」，版本一致性交给下一条。
-ok('应用名改为 Winkow', pkg.productName === 'Winkow' && pkg.build.productName === 'Winkow' &&
-  pkg.build.nsis.shortcutName === 'Winkow' && /^\d+\.\d+\.\d+$/.test(pkg.version));
-ok('界面标题 / 品牌 / 托盘 / 设备名都是 Winkow',
-  floatHtml.includes('<title>Winkow</title>') && floatHtml.includes('<b>Winkow</b>') &&
-  settingsHtml.includes('<title>Winkow · 设置</title>') && settingsHtml.includes('<b>Winkow</b>') &&
-  read('src/main/tray.js').includes("setToolTip('Winkow')") &&
-  read('src/shared/constants.js').includes("airplayName: 'Winkow'"));
+ok('应用名改为 winkox', pkg.productName === 'winkox' && pkg.build.productName === 'winkox' &&
+  pkg.build.nsis.shortcutName === 'winkox' && /^\d+\.\d+\.\d+$/.test(pkg.version));
+ok('界面标题 / 品牌 / 托盘 / 设备名都是 winkox',
+  floatHtml.includes('<title>winkox</title>') && floatHtml.includes('<b>winkox</b>') &&
+  settingsHtml.includes('<title>winkox · 设置</title>') && settingsHtml.includes('<b>winkox</b>') &&
+  read('src/main/tray.js').includes("setToolTip('winkox')") &&
+  read('src/shared/constants.js').includes("airplayName: 'winkox'"));
 ok('保留内部 name / appId，老配置目录在打包版被钉回',
   pkg.name === 'moyu-float' && pkg.build.appId === 'com.moyufloat.float' &&
   read('src/main/index.js').includes("'摸鱼小窗'") &&
@@ -193,10 +195,13 @@ ok('纯净模式浏览条仍默认移出画面且点击穿透',
   floatCss.includes('.webhot') && floatHtml.includes('id="webHot"'));
 ok('纯净模式外壳仍无边框无圆角',
   /body\.pure \.shell\s*\{[^}]*border:\s*0[^}]*border-radius:\s*0/.test(floatCss));
-ok(`设置页关于里记录的是当前版本 ${pkg.version}（且保留 1.0.39 历史）`,
-  settingsHtml.includes(`<b>${pkg.version}</b>`) &&
-  settingsHtml.includes(`Winkow · ${pkg.version} · Windows`) &&
-  settingsHtml.includes('<b>1.0.39</b>'));
+// 1.0.61 起关于页只保留「本版更新」，不再堆历史版本记录（1.0.39 那条早已下线）。
+// 版本号在「关于」的 lead 里是运行时注入的（<span id="appVersion">），
+// 只有「本版更新」小标题是写死的字面量，所以两者分开断言。
+ok(`设置页关于里记录的是当前版本 ${pkg.version}`,
+  settingsHtml.includes(`<b>本版更新（${pkg.version}）</b>`) &&
+  settingsHtml.includes('winkox · <span id="appVersion">') &&
+  !settingsHtml.includes('<b>1.0.39</b>'));
 
 // ---- 9) 浅色 / 深色 / 跟随系统 ----
 // 主题是「换色不换结构」：结构、间距、动效一处不动，只让 CSS 变量接管控色。

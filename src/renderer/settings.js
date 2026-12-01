@@ -2,7 +2,7 @@
   'use strict';
   const api = window.moyu;
   const $ = (id) => document.getElementById(id);
-  const TXT = window.WinkowText || { airplayError: () => '出错了，请再试一次' };
+  const TXT = window.winkoxText || { airplayError: () => '出错了，请再试一次' };
   const bindings = Array.from(document.querySelectorAll('[data-key]'));
   const tabs = Array.from(document.querySelectorAll('.tab'));
   const panels = Array.from(document.querySelectorAll('.panel'));
@@ -15,8 +15,21 @@
 
   const UNIT = {
     animationMs: 'ms', mouseLeaveDelay: 'ms', peekDelay: 'ms', showGraceMs: 'ms',
-    blurDelay: 'ms', pollInterval: 'ms', mousePadding: 'px', peekWidth: 'px'
+    blurDelay: 'ms', pollInterval: 'ms', mousePadding: 'px', peekWidth: 'px',
+    enterHideWidth: 'px'
   };
+
+  // 按配置值显隐某些行（例如「移入隐藏」的触发位置只在选中该模式时出现）
+  function syncConditions() {
+    document.querySelectorAll('[data-when]').forEach((el) => {
+      const [k, v] = el.dataset.when.split('=');
+      el.hidden = String(config ? config[k] : '') !== v;
+    });
+    document.querySelectorAll('[data-hide-when]').forEach((el) => {
+      const [k, v] = el.dataset.hideWhen.split('=');
+      if (String(config ? config[k] : '') === v) el.hidden = true;
+    });
+  }
 
   function flash(text, warn) {
     const el = $('msg');
@@ -52,6 +65,7 @@
     if (document.activeElement !== $('mirrorSource')) $('mirrorSource').value = cfg.mirrorSource || '';
     if (!capture || capture.key !== 'hotkey') $('capHotkey').textContent = cfg.hotkey || '未设置';
     if (!capture || capture.key !== 'settingsHotkey') $('capSettings').textContent = cfg.settingsHotkey || '未设置';
+    syncConditions();
   }
 
   // ---- 通用配置绑定 ----

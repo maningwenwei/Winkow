@@ -14,6 +14,7 @@ const NUMERIC_BOUNDS = {
   peekDelay: [80, 2000],
   showGraceMs: [0, 10000],
   pollInterval: [16, 120],
+  enterHideWidth: [2, 40],
   animationMs: [0, 600],
   opacity: [0.4, 1],
   zoom: [0.5, 2.5],
@@ -30,7 +31,7 @@ function clone(value) {
 }
 
 /** 当前配置结构版本。改动配置语义 / 默认值迁移时 +1，并在 MIGRATIONS 里补一条。 */
-const CONFIG_VERSION = 7;
+const CONFIG_VERSION = 8;
 
 /**
  * 旧默认值迁移表：key = 起始版本，value = 升到下一版的补丁函数（原地修改）。
@@ -86,6 +87,13 @@ const MIGRATIONS = {
   // 让写回后的配置文件干净。
   6: (d) => {
     delete d.muteSystemOnHide;
+  },
+  // v7 -> v8（1.0.63）：新增「移入隐藏」模式与自定义触发边。老配置没有这些键，
+  // mergeKnown 会用默认值补上；这里只做一次取值兜底，防止手改配置文件写了别的词，
+  // 导致设置页两个模式都选不中。
+  7: (d) => {
+    if (!['leave', 'enter'].includes(d.mouseHideMode)) d.mouseHideMode = 'leave';
+    if (!['window', 'right', 'left', 'bottom'].includes(d.enterHideEdge)) d.enterHideEdge = 'window';
   }
 };
 

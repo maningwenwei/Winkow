@@ -9,7 +9,7 @@
  * 面板必须「在窗口内、被算作可见、且中心点命中的是它自己」。
  *
  * 用法：node tools/test-listpanel-1062.js [shot.png]
- *      设 WINKOW_EXE=... 可测打包后的 Winkow.exe
+ *      设 WINKOX_EXE=... 可测打包后的 winkox.exe
  */
 const fs = require('fs');
 const os = require('os');
@@ -18,8 +18,8 @@ const { spawn, execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const ELECTRON = path.join(ROOT, 'node_modules', 'electron', 'dist', 'electron.exe');
-const EXE = process.env.WINKOW_EXE || ELECTRON;
-const ARGS = process.env.WINKOW_EXE ? [] : ['.'];
+const EXE = process.env.WINKOX_EXE || ELECTRON;
+const ARGS = process.env.WINKOX_EXE ? [] : ['.'];
 const PORT = 9467;
 const SHOT = process.argv[2] || '';
 const SHOT_NORMAL = process.argv[3] || '';
@@ -119,7 +119,7 @@ const probe = (id) => `(() => {
 })()`;
 
 (async () => {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'winkow-list-'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'winkox-list-'));
   fs.writeFileSync(path.join(tmp, 'moyu-config.json'), JSON.stringify({
     configVersion: 7,
     mode: 'idle',

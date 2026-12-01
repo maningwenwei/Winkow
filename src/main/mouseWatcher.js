@@ -22,6 +22,7 @@ class MouseWatcher extends EventEmitter {
     this.leaveSince = 0;
     this.peekSince = 0;
     this.peekFired = false;
+    this.enterZoneHit = false;
   }
 
   start() {
@@ -41,15 +42,45 @@ class MouseWatcher extends EventEmitter {
            point.y >= b.y - pad && point.y <= b.y + b.height + pad;
   }
 
+  /** 光标所在显示器的工作区。单独抽出来，便于测试时替换。 */
+  _workArea(point) {
+    return screen.getDisplayNearestPoint(point).workArea;
+  }
+
   _inPeekZone(point) {
     const cfg = this.config.get();
     if (!cfg.peekEnabled) return false;
-    const area = screen.getDisplayNearestPoint(point).workArea;
+    const area = this._workArea(point);
     const w = cfg.peekWidth;
     switch (cfg.peekEdge) {
       case 'left':   return point.x >= area.x && point.x <= area.x + w;
       case 'right':  return point.x >= area.x + area.width - w && point.x <= area.x + area.width;
       case 'top':    return point.y >= area.y && point.y <= area.y + w;
+      case 'bottom': return point.y >= area.y + area.height - w && point.y <= area.y + area.height;
+      default:       return false;
+    }
+  }
+
+  /**
+   * 「移入隐藏」触发区：
+   *   window —— 小窗本身（用真实 bounds，不外扩，避免还没碰到就藏）
+   *   right / left / bottom —— 屏幕的右边 / 左边 / 底边的一条窄带
+   */
+  _inEnterZone(point) {
+    const cfg = this.config.get();
+    if (cfg.mouseHideMode !== 'enter') return false;
+    const edge = cfg.enterHideEdge || 'window';
+    if (edge === 'window') {
+      const b = this.windows.bounds();
+      if (!b) return false;
+      return point.x >= b.x && point.x <= b.x + b.width &&
+             point.y >= b.y && point.y <= b.y + b.height;
+    }
+    const area = this._workArea(point);
+    const w = cfg.enterHideWidth || 6;
+    switch (edge) {
+      case 'left':   return point.x >= area.x && point.x <= area.x + w;
+      case 'right':  return point.x >= area.x + area.width - w && point.x <= area.x + area.width;
       case 'bottom': return point.y >= area.y + area.height - w && point.y <= area.y + area.height;
       default:       return false;
     }
@@ -65,6 +96,11 @@ class MouseWatcher extends EventEmitter {
     const now = Date.now();
     const cfg = this.config.get();
     const inside = this._inWindow(point);
+
+    // 移入隐藏：只在「刚进入触发区」那一下发一次，避免每个 tick 反复触发
+    const inEnterZone = this._inEnterZone(point);
+    if (inEnterZone && !this.enterZoneHit) this.emit('enter');
+    this.enterZoneHit = inEnterZone;
 
     if (inside !== this.lastInside) {
       this.lastInside = inside;
