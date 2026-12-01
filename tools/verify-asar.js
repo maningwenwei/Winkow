@@ -14,6 +14,8 @@ const floatHtml = read('src/renderer/float.html');
 const windows = read('src/main/windows.js');
 const ipc = read('src/main/ipc.js');
 const settings = read('src/renderer/settings.html');
+const settingsJs = read('src/renderer/settings.js');
+const settingsCss = read('src/renderer/settings.css');
 const indexJs = read('src/main/index.js');
 const hideCtl = read('src/main/hideController.js');
 const audioJs = read('src/main/audio.js');
@@ -84,7 +86,15 @@ const rows = [
   ['设置项说明不再明文占一行',
     (settings.match(/class="help"/g) || []).length >= 40 &&
     !/<div class="label"><b>[^<]*<\/b>\s*<small>/.test(settings)],
-  ['问号提示样式已打包', /\.help\s*\{/.test(read('src/renderer/settings.css'))]
+  ['问号说明写在 data-tip 而不是原生 title',
+    (settings.match(/class="help" data-tip="[^"]+"/g) || []).length >= 40 &&
+    !/class="help" title=/.test(settings)],
+  ['提示层从 data-tip 读取说明',
+    /dataset\.tip/.test(settingsJs) && /tipEl\.textContent\s*=\s*text/.test(settingsJs)],
+  ['提示层挂在 body 且定位避开滚动裁切',
+    /document\.body\.appendChild\(tipEl\)/.test(settingsJs) && /position:\s*fixed/.test(settingsCss)],
+  ['问号与提示层样式已打包', /\.help\s*\{/.test(settingsCss) && /\.tip\.on\s*\{/.test(settingsCss) &&
+    /mouseenter/.test(settingsJs) && /mouseleave/.test(settingsJs)]
 ];
 
 let bad = 0;

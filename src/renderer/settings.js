@@ -8,6 +8,51 @@
   const panels = Array.from(document.querySelectorAll('.panel'));
   const caps = Array.from(document.querySelectorAll('[data-hotkey]'));
 
+  // 问号说明：原生 title 在这个透明窗口里不会可靠弹出，自己挂一层提示。
+  // 文本读 data-tip，元素挂在 body 上用 fixed 定位，避开 .content 的滚动裁切。
+  const tipEl = document.createElement('div');
+  tipEl.className = 'tip';
+  tipEl.setAttribute('role', 'tooltip');
+  document.body.appendChild(tipEl);
+  let tipAnchor = null;
+
+  function positionTip() {
+    if (!tipAnchor) return;
+    const r = tipAnchor.getBoundingClientRect();
+    const w = tipEl.offsetWidth;
+    const h = tipEl.offsetHeight;
+    let left = r.left + r.width / 2 - w / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    let top = r.top - h - 8;
+    if (top < 8) top = r.bottom + 8;
+    if (top + h > window.innerHeight - 8) top = Math.max(8, window.innerHeight - h - 8);
+    tipEl.style.left = `${Math.round(left)}px`;
+    tipEl.style.top = `${Math.round(top)}px`;
+  }
+
+  function showTip(el) {
+    const text = el.dataset.tip || el.textContent.trim();
+    if (!text) return;
+    tipAnchor = el;
+    tipEl.textContent = text; // 用 textContent，说明里的符号不会被当 HTML
+    tipEl.classList.add('on');
+    positionTip();
+  }
+
+  function hideTip() {
+    tipAnchor = null;
+    tipEl.classList.remove('on');
+  }
+
+  document.querySelectorAll('.help').forEach((el) => {
+    el.addEventListener('mouseenter', () => showTip(el));
+    el.addEventListener('mouseleave', hideTip);
+    el.addEventListener('focus', () => showTip(el));
+    el.addEventListener('blur', hideTip);
+  });
+  window.addEventListener('scroll', () => { if (tipAnchor) positionTip(); }, true);
+  window.addEventListener('resize', hideTip);
+
   let config = null;
   let capture = null;
   let pushCommand = '';
@@ -30,6 +75,7 @@
   }
 
   function syncConditions() {
+    hideTip(); // 条件行被隐藏时，别把附着其上的说明留在屏幕上
     const val = (key) => String(config ? config[key] : '');
     document.querySelectorAll('[data-when],[data-hide-when]').forEach((el) => {
       const show = parseConditions(el, 'data-when').every(([k, v]) => val(k) === v);
@@ -99,6 +145,7 @@
 
   // ---- 标签页 ----
   function switchTab(name) {
+    hideTip();
     tabs.forEach((t) => t.classList.toggle('active', t.dataset.tab === name));
     panels.forEach((p) => p.classList.toggle('active', p.id === `panel-${name}`));
     $('content').scrollTop = 0;

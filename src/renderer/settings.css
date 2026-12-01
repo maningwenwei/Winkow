@@ -237,8 +237,23 @@ h2 { font-size: 17px; margin: 0 0 4px; letter-spacing: .4px; }
 .label b { display: block; font-size: 11.5px; font-weight: 650; }
 .label small { display: block; font-size: 9.5px; color: var(--soft); margin-top: 3px; line-height: 1.5; }
 /* 设置项说明不再占一行，改成名字右边的小问号；原生 title 负责悬浮提示。 */
-.help { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; margin-left: 6px; border: 1px solid var(--line); border-radius: 50%; color: var(--soft); font-size: 9px; font-weight: 700; line-height: 1; vertical-align: middle; cursor: help; }
-.help:hover { color: var(--text); border-color: var(--violet); background: var(--glass-hi); }
+.help { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; margin-left: 6px; border: 1px solid var(--line); border-radius: 50%; color: var(--soft); font-size: 9px; font-weight: 700; line-height: 1; vertical-align: middle; cursor: help; outline: none; }
+.help:hover, .help:focus-visible { color: var(--text); border-color: var(--violet); background: var(--glass-hi); }
+
+/* 悬浮说明：不用原生 title（透明窗口里不稳定），由 settings.js 挂在 body 上定位。
+   fixed 定位避开 .content 的滚动裁切，pointer-events:none 防止遮住问号导致反复进出。 */
+.tip {
+  position: fixed; z-index: 9999; max-width: 260px; width: max-content;
+  padding: 7px 10px; border: 1px solid var(--line-hi); border-radius: 9px;
+  background: var(--indigo-deep); color: var(--text);
+  font-size: 10.5px; line-height: 1.55; font-weight: 450;
+  box-shadow: 0 10px 30px rgba(168, 85, 247, .28), 0 0 0 1px rgba(168, 85, 247, .20);
+  pointer-events: none; white-space: normal; overflow-wrap: anywhere;
+  opacity: 0; transform: translateY(4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+.tip.on { opacity: 1; transform: translateY(0); }
+html[data-theme="light"] .tip { box-shadow: 0 10px 30px rgba(124, 58, 237, .18), 0 0 0 1px rgba(124, 58, 237, .16); }
 .ctl { flex: 0 0 168px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .row.col .ctl { flex: initial; }
 

@@ -44,27 +44,27 @@
         <h2>常规</h2>
         <p class="lead">外观、动效、窗口与声音，改完立即生效。</p>
         <div class="card">
-          <div class="row"><div class="label"><b>主题<span class="help" title="浅色模式 / 深色模式 / 跟随 Windows 应用模式">?</span></b></div>
+          <div class="row"><div class="label"><b>主题<span class="help" data-tip="浅色模式 / 深色模式 / 跟随 Windows 应用模式" tabindex="0" role="note">?</span></b></div>
             <div class="ctl seg">
               <label><input type="radio" name="theme" value="light" data-key="theme"><span>浅色</span></label>
               <label><input type="radio" name="theme" value="dark" data-key="theme"><span>深色</span></label>
               <label><input type="radio" name="theme" value="system" data-key="theme"><span>跟随系统</span></label>
             </div>
           </div>
-          <div class="row"><div class="label"><b>过渡动画<span class="help" title="收起与弹出的时长">?</span></b></div><div class="ctl"><input type="range" data-key="animationMs" min="0" max="400" step="10"><output></output></div></div>
-          <div class="row"><div class="label"><b>减少动效<span class="help" title="直接切换，不缩放不淡入">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="reducedMotion"><span></span></label></div></div>
-          <div class="row"><div class="label"><b>不透明度<span class="help" title="略低一点更不打扰">?</span></b></div><div class="ctl"><input type="range" data-key="opacity" min="0.6" max="1" step="0.02"><output></output></div></div>
-          <div class="row"><div class="label"><b>窗口置顶<span class="help" title="浮在其他窗口之上">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="alwaysOnTop"><span></span></label></div></div>
-          <div class="row"><div class="label"><b>边缘吸附<span class="help" title="拖到屏幕边缘自动贴住">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="snapToEdge"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>过渡动画<span class="help" data-tip="收起与弹出的时长" tabindex="0" role="note">?</span></b></div><div class="ctl"><input type="range" data-key="animationMs" min="0" max="400" step="10"><output></output></div></div>
+          <div class="row"><div class="label"><b>减少动效<span class="help" data-tip="直接切换，不缩放不淡入" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="reducedMotion"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>不透明度<span class="help" data-tip="略低一点更不打扰" tabindex="0" role="note">?</span></b></div><div class="ctl"><input type="range" data-key="opacity" min="0.6" max="1" step="0.02"><output></output></div></div>
+          <div class="row"><div class="label"><b>窗口置顶<span class="help" data-tip="浮在其他窗口之上" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="alwaysOnTop"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>边缘吸附<span class="help" data-tip="拖到屏幕边缘自动贴住" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="snapToEdge"><span></span></label></div></div>
         </div>
         <div class="card">
-          <div class="row"><div class="label"><b>纯净模式<span class="help" title="只留画面，去掉卡通边框与标题栏">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="pureMode"><span></span></label></div></div>
-          <div class="row"><div class="label"><b>允许拖动改变大小<span class="help" title="拖四边或四角；关掉则锁定尺寸">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="resizable"><span></span></label></div></div>
-          <div class="row"><div class="label"><b>内容缩放<span class="help" title="也可在浮窗上 Ctrl + 滚轮">?</span></b></div><div class="ctl"><input type="range" data-key="zoom" min="0.5" max="2.5" step="0.05"><output></output></div></div>
+          <div class="row"><div class="label"><b>纯净模式<span class="help" data-tip="只留画面，去掉卡通边框与标题栏" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="pureMode"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>允许拖动改变大小<span class="help" data-tip="拖四边或四角；关掉则锁定尺寸" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="resizable"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>内容缩放<span class="help" data-tip="也可在浮窗上 Ctrl + 滚轮" tabindex="0" role="note">?</span></b></div><div class="ctl"><input type="range" data-key="zoom" min="0.5" max="2.5" step="0.05"><output></output></div></div>
         </div>
         <div class="card">
-          <div class="row"><div class="label"><b>静音<span class="help" title="网页 + 投屏声音统一静音（绑定系统音量合成器），开机即生效">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="muted"><span></span></label></div></div>
-          <div class="row"><div class="label"><b>隐藏时暂停播放<span class="help" title="仅对浏览器里的网页生效：收起时暂停正在播的视频 / 音频，唤回时续播被我们停下的">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="pauseOnHide"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>静音<span class="help" data-tip="网页 + 投屏声音统一静音（绑定系统音量合成器），开机即生效" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="muted"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>隐藏时暂停播放<span class="help" data-tip="仅对浏览器里的网页生效：收起时暂停正在播的视频 / 音频，唤回时续播被我们停下的" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="pauseOnHide"><span></span></label></div></div>
         </div>
       </section>
 
@@ -73,21 +73,21 @@
         <h2>隐藏</h2>
         <p class="lead">按老板键藏起来；自动隐藏只有「不自动 / 移出 / 移入」一个开关，两种模式共用同一块触发区，互不打架。</p>
         <div class="card">
-          <div class="row"><div class="label"><b>老板键<span class="help" title="按一次藏，再按一次现">?</span></b></div><div class="ctl"><button class="keycap" id="capHotkey" data-hotkey="hotkey" data-role="boss">Alt+Q</button></div></div>
-          <div class="row"><div class="label"><b>设置快捷键<span class="help" title="隐藏时也能打开本窗口">?</span></b></div><div class="ctl"><button class="keycap" id="capSettings" data-hotkey="settingsHotkey" data-role="settings">Alt+Shift+S</button></div></div>
-          <div class="row"><div class="label"><b>自动隐藏方式<span class="help" title="不自动：只靠老板键/托盘；移出：离开触发区一会儿收起，回来恢复；移入：默认显示，碰到触发区就收起，只靠老板键/托盘唤回">?</span></b></div><div class="ctl seg"><label><input type="radio" name="mouseHideMode" value="off" data-key="mouseHideMode"><span>不自动</span></label><label><input type="radio" name="mouseHideMode" value="leave" data-key="mouseHideMode"><span>移出隐藏</span></label><label><input type="radio" name="mouseHideMode" value="enter" data-key="mouseHideMode"><span>移入隐藏</span></label></div></div>
-          <div class="row" data-hide-when="mouseHideMode=off"><div class="label"><b>触发区位置<span class="help" title="移出：离开它收起；移入：碰到它收起。可选小窗本身，或屏幕右 / 左 / 底边">?</span></b></div><div class="ctl"><select data-key="hideTrigger"><option value="window">小窗本身</option><option value="right">屏幕右边缘</option><option value="left">屏幕左边缘</option><option value="bottom">屏幕底部</option></select></div></div>
-          <div class="row" data-hide-when="mouseHideMode=off|hideTrigger=window"><div class="label"><b>边缘触发宽度<span class="help" title="触发区贴屏幕边时，那条热区有多宽">?</span></b></div><div class="ctl"><input type="range" data-key="hideTriggerWidth" min="2" max="40" step="1"><output></output></div></div>
-          <div class="row"><div class="label"><b>失焦自动隐藏<span class="help" title="切到别的窗口后收起">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="hideOnBlur"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>老板键<span class="help" data-tip="按一次藏，再按一次现" tabindex="0" role="note">?</span></b></div><div class="ctl"><button class="keycap" id="capHotkey" data-hotkey="hotkey" data-role="boss">Alt+Q</button></div></div>
+          <div class="row"><div class="label"><b>设置快捷键<span class="help" data-tip="隐藏时也能打开本窗口" tabindex="0" role="note">?</span></b></div><div class="ctl"><button class="keycap" id="capSettings" data-hotkey="settingsHotkey" data-role="settings">Alt+Shift+S</button></div></div>
+          <div class="row"><div class="label"><b>自动隐藏方式<span class="help" data-tip="不自动：只靠老板键/托盘；移出：离开触发区一会儿收起，回来恢复；移入：默认显示，碰到触发区就收起，只靠老板键/托盘唤回" tabindex="0" role="note">?</span></b></div><div class="ctl seg"><label><input type="radio" name="mouseHideMode" value="off" data-key="mouseHideMode"><span>不自动</span></label><label><input type="radio" name="mouseHideMode" value="leave" data-key="mouseHideMode"><span>移出隐藏</span></label><label><input type="radio" name="mouseHideMode" value="enter" data-key="mouseHideMode"><span>移入隐藏</span></label></div></div>
+          <div class="row" data-hide-when="mouseHideMode=off"><div class="label"><b>触发区位置<span class="help" data-tip="移出：离开它收起；移入：碰到它收起。可选小窗本身，或屏幕右 / 左 / 底边" tabindex="0" role="note">?</span></b></div><div class="ctl"><select data-key="hideTrigger"><option value="window">小窗本身</option><option value="right">屏幕右边缘</option><option value="left">屏幕左边缘</option><option value="bottom">屏幕底部</option></select></div></div>
+          <div class="row" data-hide-when="mouseHideMode=off|hideTrigger=window"><div class="label"><b>边缘触发宽度<span class="help" data-tip="触发区贴屏幕边时，那条热区有多宽" tabindex="0" role="note">?</span></b></div><div class="ctl"><input type="range" data-key="hideTriggerWidth" min="2" max="40" step="1"><output></output></div></div>
+          <div class="row"><div class="label"><b>失焦自动隐藏<span class="help" data-tip="切到别的窗口后收起" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="hideOnBlur"><span></span></label></div></div>
         </div>
         <div class="card">
           <details class="adv">
             <summary>手感微调（一般不用改）</summary>
-            <div class="row" data-when="mouseHideMode=leave"><div class="label"><b>离开判定延时<span class="help" title="防止快速划过误触发">?</span></b></div><div class="ctl"><input type="range" data-key="mouseLeaveDelay" min="80" max="1500" step="20"><output></output></div></div>
-            <div class="row" data-when="mouseHideMode=leave" data-hide-when="hideTrigger=window"><div class="label"><b>命中区外扩<span class="help" title="触发区是小窗时，边缘容错像素">?</span></b></div><div class="ctl"><input type="range" data-key="mousePadding" min="0" max="60" step="2"><output></output></div></div>
-            <div class="row"><div class="label"><b>唤出保护期<span class="help" title="刚出现时不立刻收起">?</span></b></div><div class="ctl"><input type="range" data-key="showGraceMs" min="0" max="4000" step="100"><output></output></div></div>
-            <div class="row"><div class="label"><b>失焦延时<span class="help" title="切走多久才收起">?</span></b></div><div class="ctl"><input type="range" data-key="blurDelay" min="100" max="3000" step="100"><output></output></div></div>
-            <div class="row"><div class="label"><b>光标轮询间隔<span class="help" title="越小越灵敏，也越吃 CPU">?</span></b></div><div class="ctl"><input type="range" data-key="pollInterval" min="16" max="100" step="1"><output></output></div></div>
+            <div class="row" data-when="mouseHideMode=leave"><div class="label"><b>离开判定延时<span class="help" data-tip="防止快速划过误触发" tabindex="0" role="note">?</span></b></div><div class="ctl"><input type="range" data-key="mouseLeaveDelay" min="80" max="1500" step="20"><output></output></div></div>
+            <div class="row" data-when="mouseHideMode=leave" data-hide-when="hideTrigger=window"><div class="label"><b>命中区外扩<span class="help" data-tip="触发区是小窗时，边缘容错像素" tabindex="0" role="note">?</span></b></div><div class="ctl"><input type="range" data-key="mousePadding" min="0" max="60" step="2"><output></output></div></div>
+            <div class="row"><div class="label"><b>唤出保护期<span class="help" data-tip="刚出现时不立刻收起" tabindex="0" role="note">?</span></b></div><div class="ctl"><input type="range" data-key="showGraceMs" min="0" max="4000" step="100"><output></output></div></div>
+            <div class="row"><div class="label"><b>失焦延时<span class="help" data-tip="切走多久才收起" tabindex="0" role="note">?</span></b></div><div class="ctl"><input type="range" data-key="blurDelay" min="100" max="3000" step="100"><output></output></div></div>
+            <div class="row"><div class="label"><b>光标轮询间隔<span class="help" data-tip="越小越灵敏，也越吃 CPU" tabindex="0" role="note">?</span></b></div><div class="ctl"><input type="range" data-key="pollInterval" min="16" max="100" step="1"><output></output></div></div>
           </details>
         </div>
       </section>
@@ -113,25 +113,25 @@
             <button class="pill pill-mint" id="btnAirplayStart">开始接收</button>
             <button class="pill" id="btnAirplayStop">停止接收</button>
           </div>
-          <div class="row"><div class="label"><b>设备名<span class="help" title="iPhone 列表里显示的名字">?</span></b></div><div class="ctl"><input type="text" data-key="airplayName" spellcheck="false" autocomplete="off"></div></div>
-          <div class="row"><div class="label"><b>画面分辨率<span class="help" title="推荐竖屏 1080（更清晰）· 竖屏手机务必选竖屏框；卡顿可改回竖屏 720">?</span></b></div><div class="ctl"><select data-key="airplayResolution"><option value="720x1560">竖屏 720</option><option value="1080x2340">竖屏 1080</option><option value="1280x720">横屏 720</option><option value="1920x1080">横屏 1080</option></select></div></div>
-          <div class="row"><div class="label"><b>帧率<span class="help" title="30 接近手机原速；卡顿可降到 20">?</span></b></div><div class="ctl"><input class="num" type="number" min="10" max="60" step="1" data-key="airplayFps"></div></div>
-          <div class="row"><div class="label"><b>投放声音<span class="help" title="开：声音从电脑出来；关：仅投画面 · 手机切音频仍会断投屏">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="airplayCastAudio"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>设备名<span class="help" data-tip="iPhone 列表里显示的名字" tabindex="0" role="note">?</span></b></div><div class="ctl"><input type="text" data-key="airplayName" spellcheck="false" autocomplete="off"></div></div>
+          <div class="row"><div class="label"><b>画面分辨率<span class="help" data-tip="推荐竖屏 1080（更清晰）· 竖屏手机务必选竖屏框；卡顿可改回竖屏 720" tabindex="0" role="note">?</span></b></div><div class="ctl"><select data-key="airplayResolution"><option value="720x1560">竖屏 720</option><option value="1080x2340">竖屏 1080</option><option value="1280x720">横屏 720</option><option value="1920x1080">横屏 1080</option></select></div></div>
+          <div class="row"><div class="label"><b>帧率<span class="help" data-tip="30 接近手机原速；卡顿可降到 20" tabindex="0" role="note">?</span></b></div><div class="ctl"><input class="num" type="number" min="10" max="60" step="1" data-key="airplayFps"></div></div>
+          <div class="row"><div class="label"><b>投放声音<span class="help" data-tip="开：声音从电脑出来；关：仅投画面 · 手机切音频仍会断投屏" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="airplayCastAudio"><span></span></label></div></div>
           <div class="note">
             <p>默认静音且开机即生效；点浮窗上的喇叭按钮即可听到电脑播放的投屏声音，再点一次静音。不影响其它程序的音量。</p>
           </div>
 
           <details class="adv">
             <summary>高级选项</summary>
-            <div class="row"><div class="label"><b>适配手机比例<span class="help" title="首帧到达后把浮窗调成手机宽高比">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="airplayFitWindow"><span></span></label></div></div>
-            <div class="row"><div class="label"><b>投屏时保持显示<span class="help" title="暂停「鼠标移出自动隐藏」">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="airplayKeepVisible"><span></span></label></div></div>
-            <div class="row"><div class="label"><b>断开后自动重连<span class="help" title="断线时保留画面、接收器继续在线，手机上点一次「屏幕镜像」即可接回">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="airplayReconnect"><span></span></label></div></div>
-            <div class="row"><div class="label"><b>隐藏时断开<span class="help" title="默认关：隐藏只暂停画面，保留会话">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="airplayStopOnHide"><span></span></label></div></div>
-            <div class="row"><div class="label"><b>画面适配<span class="help" title="等比 / 铺满 / 拉伸">?</span></b></div><div class="ctl"><select data-key="mirrorFit"><option value="contain">等比适应</option><option value="cover">等比铺满</option><option value="fill">拉伸填满</option></select></div></div>
-            <div class="row"><div class="label"><b>免 PIN 兼容模式<span class="help" title="只在排查连接问题时打开">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="airplayNoPin"><span></span></label></div></div>
-            <div class="row"><div class="label"><b>详细投屏日志<span class="help" title="记录手机的 TEARDOWN 类型，排查断线时开一次">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="airplayTrace"><span></span></label></div></div>
-            <div class="row"><div class="label"><b>固定 PIN<span class="help" title="留空则每次随机 4 位">?</span></b></div><div class="ctl"><input class="num" type="text" data-key="airplayPin" maxlength="4" spellcheck="false" autocomplete="off"></div></div>
-            <div class="row"><div class="label"><b>接收引擎<span class="help" title="解压引擎组件到程序旁的 airplay/">?</span></b></div><div class="ctl"><button class="pill" id="btnAirplayPick">指定 exe</button></div></div>
+            <div class="row"><div class="label"><b>适配手机比例<span class="help" data-tip="首帧到达后把浮窗调成手机宽高比" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="airplayFitWindow"><span></span></label></div></div>
+            <div class="row"><div class="label"><b>投屏时保持显示<span class="help" data-tip="暂停「鼠标移出自动隐藏」" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="airplayKeepVisible"><span></span></label></div></div>
+            <div class="row"><div class="label"><b>断开后自动重连<span class="help" data-tip="断线时保留画面、接收器继续在线，手机上点一次「屏幕镜像」即可接回" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="airplayReconnect"><span></span></label></div></div>
+            <div class="row"><div class="label"><b>隐藏时断开<span class="help" data-tip="默认关：隐藏只暂停画面，保留会话" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="airplayStopOnHide"><span></span></label></div></div>
+            <div class="row"><div class="label"><b>画面适配<span class="help" data-tip="等比 / 铺满 / 拉伸" tabindex="0" role="note">?</span></b></div><div class="ctl"><select data-key="mirrorFit"><option value="contain">等比适应</option><option value="cover">等比铺满</option><option value="fill">拉伸填满</option></select></div></div>
+            <div class="row"><div class="label"><b>免 PIN 兼容模式<span class="help" data-tip="只在排查连接问题时打开" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="airplayNoPin"><span></span></label></div></div>
+            <div class="row"><div class="label"><b>详细投屏日志<span class="help" data-tip="记录手机的 TEARDOWN 类型，排查断线时开一次" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="airplayTrace"><span></span></label></div></div>
+            <div class="row"><div class="label"><b>固定 PIN<span class="help" data-tip="留空则每次随机 4 位" tabindex="0" role="note">?</span></b></div><div class="ctl"><input class="num" type="text" data-key="airplayPin" maxlength="4" spellcheck="false" autocomplete="off"></div></div>
+            <div class="row"><div class="label"><b>接收引擎<span class="help" data-tip="解压引擎组件到程序旁的 airplay/" tabindex="0" role="note">?</span></b></div><div class="ctl"><button class="pill" id="btnAirplayPick">指定 exe</button></div></div>
             <div class="kv"><span>画面链路</span><code id="apChain">—</code></div>
             <div class="kv"><span>引擎</span><code id="apEngine">检测中…</code></div>
             <div class="kv"><span>画面比例</span><code id="apVideo">—</code></div>
@@ -143,14 +143,14 @@
 
         <div class="card">
           <div class="card-head"><b>显示内容</b><small>也可用浮窗顶部按钮或托盘切换</small></div>
-          <div class="row"><div class="label"><b>当前画面<span class="help" title="">?</span></b></div>
+          <div class="row"><div class="label"><b>当前画面<span class="help" data-tip="切换待机 / 网页 / 投屏画面" tabindex="0" role="note">?</span></b></div>
             <div class="ctl seg">
               <label><input type="radio" name="mode" value="idle" data-key="mode"><span>待机</span></label>
               <label><input type="radio" name="mode" value="web" data-key="mode"><span>网页</span></label>
               <label><input type="radio" name="mode" value="mirror" data-key="mode"><span>投屏</span></label>
             </div>
           </div>
-          <div class="row col"><div class="label"><b>网页地址<span class="help" title="默认不落盘，重启即清空">?</span></b></div>
+          <div class="row col"><div class="label"><b>网页地址<span class="help" data-tip="默认不落盘，重启即清空" tabindex="0" role="note">?</span></b></div>
             <div class="input-row"><input type="text" id="webUrl" placeholder="https://example.com" spellcheck="false" autocomplete="off"><button class="pill pill-mint" id="btnWeb">前往</button></div>
           </div>
         </div>
@@ -158,10 +158,10 @@
         <div class="card">
           <details class="adv">
             <summary>外部视频源与中继（高级）</summary>
-            <div class="row col"><div class="label"><b>外部投屏源<span class="help" title="留空则只用 AirPlay 窗口捕获">?</span></b></div>
+            <div class="row col"><div class="label"><b>外部投屏源<span class="help" data-tip="留空则只用 AirPlay 窗口捕获" tabindex="0" role="note">?</span></b></div>
               <div class="input-row"><input type="text" id="mirrorSource" placeholder="http://127.0.0.1:xxxx/stream.mjpg" spellcheck="false" autocomplete="off"><button class="pill" id="btnMirror">应用</button></div>
             </div>
-            <div class="row"><div class="label"><b>中继端口<span class="help" title="改动需重启">?</span></b></div><div class="ctl"><input class="num" type="number" data-key="mirrorPort" min="1024" max="65535" step="1"></div></div>
+            <div class="row"><div class="label"><b>中继端口<span class="help" data-tip="改动需重启" tabindex="0" role="note">?</span></b></div><div class="ctl"><input class="num" type="number" data-key="mirrorPort" min="1024" max="65535" step="1"></div></div>
             <div class="kv"><span>中继状态</span><b id="relayState">读取中</b></div>
             <div class="kv"><span>推送地址</span><code id="pushUrl">-</code></div>
             <div class="kv"><span>会话令牌</span><code id="relayToken">-</code></div>
@@ -176,14 +176,14 @@
         <h2>隐私</h2>
         <p class="lead">默认不出声、不留痕、不进任务栏。</p>
         <div class="card">
-          <div class="row"><div class="label"><b>防截屏 / 防录屏<span class="help" title="从截图与屏幕共享中剔除">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="contentProtection"><span></span></label></div></div>
-          <div class="row"><div class="label"><b>不进任务栏与 Alt-Tab<span class="help" title="切换窗口时看不到">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="skipTaskbar"><span></span></label></div></div>
-          <div class="row"><div class="label"><b>显示托盘图标<span class="help" title="关掉后只剩快捷键可用">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="trayVisible"><span></span></label></div></div>
-          <div class="row"><div class="label"><b>记住网址<span class="help" title="历史最多留 7 天；关掉则不落盘，收藏不受影响">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="rememberLastUrl"><span></span></label></div></div>
-          <div class="row"><div class="label"><b>开机自启动<span class="help" title="默认关闭">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="autoStart"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>防截屏 / 防录屏<span class="help" data-tip="从截图与屏幕共享中剔除" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="contentProtection"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>不进任务栏与 Alt-Tab<span class="help" data-tip="切换窗口时看不到" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="skipTaskbar"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>显示托盘图标<span class="help" data-tip="关掉后只剩快捷键可用" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="trayVisible"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>记住网址<span class="help" data-tip="历史最多留 7 天；关掉则不落盘，收藏不受影响" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="rememberLastUrl"><span></span></label></div></div>
+          <div class="row"><div class="label"><b>开机自启动<span class="help" data-tip="默认关闭" tabindex="0" role="note">?</span></b></div><div class="ctl"><label class="switch"><input type="checkbox" data-key="autoStart"><span></span></label></div></div>
         </div>
         <div class="card">
-          <div class="row"><div class="label"><b>清空浏览痕迹<span class="help" title="缓存、Cookie、存储与历史">?</span></b></div><div class="ctl"><button class="pill pill-warn" id="btnClear">立即清空</button></div></div>
+          <div class="row"><div class="label"><b>清空浏览痕迹<span class="help" data-tip="缓存、Cookie、存储与历史" tabindex="0" role="note">?</span></b></div><div class="ctl"><button class="pill pill-warn" id="btnClear">立即清空</button></div></div>
         </div>
         <p class="fine">内容跑在独立 session 分区，与主界面隔离；不采集遥测，配置只写 userData 目录。</p>
       </section>
